@@ -27,7 +27,7 @@ export default function IceCreamSection() {
 
   return (
     <section
-      className="relative bg-cover bg-center min-h-screen flex flex-col justify-center"
+      className="relative bg-cover bg-center flex flex-col justify-center"
       style={{
         backgroundImage: `url(${bg})`
       }}
@@ -47,7 +47,7 @@ export default function IceCreamSection() {
       </svg>
 
       {/* Content */}
-      <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div className="relative z-10 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="max-w-6xl mx-auto text-center ">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 leading-snug">
             Feel Inside Cold with Our <br />
@@ -70,13 +70,8 @@ export default function IceCreamSection() {
             </span>
           </h2>
 
-          <p className="mt-4 text-gray-600 max-w-xl mx-auto text-sm sm:text-base">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit
-            tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
-          </p>
-
           {/* Image Cards */}
-          <div className="mt-10 grid grid-cols-2 justify-items-center gap-4 sm:gap-8 md:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 justify-items-center gap-4 sm:gap-8 md:grid-cols-4">
             {items.map((item, i) => (
               <div
                 key={i}
@@ -90,6 +85,7 @@ export default function IceCreamSection() {
                 <img
                   src={item.img}
                   alt="Ice Cream"
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -3,7 +3,7 @@ import store from "../../assets/franchise/franchise4.png";
 
 export default function HeroSection() {
   return (
-    <header className="bg-[#ffedc1] pb-8 pt-11 sm:pb-12 sm:pt-14">
+    <header className="bg-[#ffedc1] pb-6 pt-8 sm:pb-12 sm:pt-14">
       <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 md:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:px-8">
         <div>
           <h1 className="max-w-xl text-[clamp(2.55rem,5.6vw,4.8rem)] font-extrabold leading-[0.98] tracking-tight">

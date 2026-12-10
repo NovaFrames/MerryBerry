@@ -30,15 +30,17 @@ const Admin = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <div className="h-screen flex items-center justify-center bg-gray-100">
+    <div className="flex min-h-dvh items-center justify-center bg-gray-100 p-4">
       <form
         onSubmit={handleLogin}
-        className="bg-white shadow-lg p-8 rounded-xl w-96"
+        className="w-full max-w-sm rounded-xl bg-white p-5 shadow-lg sm:p-8"
       >
         <h2 className="text-2xl font-bold mb-6 text-center">Admin Login</h2>
         <input
           type="email"
           placeholder="Email"
+          aria-label="Email"
+          autoComplete="username"
           className="w-full mb-4 p-3 border rounded-lg"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -46,6 +48,8 @@ const Admin = ({ setIsAuthenticated }) => {
         <input
           type="password"
           placeholder="Password"
+          aria-label="Password"
+          autoComplete="current-password"
           className="w-full mb-6 p-3 border rounded-lg"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

@@ -31,7 +31,7 @@ const menuHighlights = [
 export default function About() {
   return (
     <main className="bg-[#fff9ef] text-[#2d211b]">
-      <header className="overflow-hidden bg-[#fbeaf0] pb-8 pt-11 sm:pb-12 sm:pt-14">
+      <header className="overflow-hidden bg-[#fbeaf0] pb-5 pt-8 sm:pb-12 sm:pt-14">
         <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 sm:px-6 md:grid-cols-[1fr_0.95fr] lg:gap-10 lg:px-8">
           <div>
             <h1 className="text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] tracking-tight">
@@ -44,7 +44,7 @@ export default function About() {
               Read our story <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <div aria-hidden="true" className="relative isolate mx-auto aspect-[1.6] w-full max-w-xl">
+          <div aria-hidden="true" className="relative isolate mx-auto aspect-[1.8] w-full max-w-xl sm:aspect-[1.6]">
             <div className="absolute inset-x-[17%] inset-y-[7%] rounded-full bg-[#f3cfde]" />
             <img src={chicken} alt="" className="absolute bottom-[3%] left-[5%] h-[76%] w-[43%] object-contain drop-shadow-xl" />
             <img src={sundaes} alt="" className="absolute bottom-0 right-[3%] h-full w-[59%] object-contain drop-shadow-xl" />
@@ -81,12 +81,12 @@ export default function About() {
               Explore the menu <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {menuHighlights.map(({ title, description, image, alt }) => (
-              <article key={title} className="overflow-hidden rounded-2xl border border-[#eadcc7] bg-white">
-                <img src={image} alt={alt} loading="lazy" className="aspect-[16/9] w-full object-cover" />
-                <div className="p-4 sm:p-5">
-                  <h3 className="text-xl font-bold">{title}</h3>
+              <article key={title} className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-[#eadcc7] bg-white sm:block">
+                <img src={image} alt={alt} loading="lazy" className="h-full min-h-21 w-full object-cover sm:aspect-[16/9] sm:h-auto" />
+                <div className="min-w-0 p-3 sm:p-5">
+                  <h3 className="font-bold leading-tight sm:text-xl">{title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#634735]">{description}</p>
                 </div>
               </article>

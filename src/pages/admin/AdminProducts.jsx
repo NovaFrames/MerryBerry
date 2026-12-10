@@ -213,16 +213,16 @@ const Products = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
+    <div className="mx-auto max-w-7xl p-2 sm:p-4 lg:p-6">
       {/* Header */}
 
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+      <div className="mb-6 flex flex-col flex-wrap items-start justify-between gap-4 xl:flex-row xl:items-center">
         <div>
           <h1 className="text-3xl font-bold text-gray-800">Product Management</h1>
           <p className="text-gray-600 mt-1">Manage your menu items and inventory</p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
           <div className="relative w-full sm:w-64">
             <Search size={20} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
             <input
@@ -308,7 +308,7 @@ const Products = () => {
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
             <div className="relative">
               <Filter size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
               <select
@@ -357,7 +357,7 @@ const Products = () => {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto bg-white shadow rounded-xl">
+      <div className="max-w-full overflow-x-auto overscroll-x-contain bg-white shadow rounded-xl">
         <table className="min-w-full">
           <thead className="bg-gray-50">
             <tr>
@@ -438,7 +438,7 @@ const Products = () => {
       {/* Add/Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b">
               <h2 className="text-xl font-bold text-gray-800">
                 {editingId ? "Edit Product" : "Add Product"}

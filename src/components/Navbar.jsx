@@ -1,232 +1,121 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import MBLOGO from '../../public/images/MBLOGO.png';
-import { motion, AnimatePresence } from 'framer-motion';
+import { createElement, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { contactLinks, sitePages } from "../utils/siteLinks";
 
-const navItems = [
-  { name: 'Home', to: '/' },
-  { name: 'About', to: '/about' },
-  { name: 'Product', to: '/products' },
-  { name: 'Franchise', to: '/franchise' },
-  { name: 'Career', to: '/career' },
-];
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#954421]";
+const links = sitePages.slice(0, -1);
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const toggle = useRef(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location]);
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 700);
-
+    const media = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (media.matches) setOpen(false);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const updateScroll = () => setScrolled(window.scrollY > 700);
+    updateScroll();
+    media.addEventListener("change", closeOnDesktop);
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => {
+      media.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("scroll", updateScroll);
+    };
   }, []);
-
-  const activeClass = 'text-yellow-600 font-semibold';
-  const inactiveClass = 'text-gray-800 hover:text-yellow-600';
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.3 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: -20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { type: 'spring', stiffness: 300, damping: 24 }
-    }
-  };
-
-  const underlineVariants = {
-    hidden: { scaleX: 0 },
-    visible: { scaleX: 1, transition: { duration: 0.3 } }
-  };
 
   return (
     <>
-      {/* Main Navigation */}
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, type: 'spring' }}
-        className={`bg-white ${scrolled ? 'py-2' : 'py-2'} fixed top-0 left-0 right-0 z-100 transition-all duration-300`}
+      <nav
+        aria-label="Main navigation"
+        onKeyDown={(event) => {
+          if (open && event.key === "Escape") {
+            setOpen(false);
+            toggle.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+        className="fixed inset-x-0 top-0 z-100 bg-white"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              whileHover={{ scale: 1.05 }}
-              className="flex-shrink-0 flex items-center"
-            >
-              {/* <img
-                src={MBLOGO}
-                alt="Logo"
-                className="h-10 md:h-12 w-auto"
-              /> */} <h1 className='text-2xl font-bold'>MERRY BERRY</h1>
-            </motion.div>
-
-            {/* Desktop Navigation */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={containerVariants}
-              className="hidden md:flex items-center space-x-1 lg:space-x-4"
-            >
-              {navItems.map((item) => (
-                <motion.div key={item.name} variants={itemVariants} className="relative group">
-                  <NavLink
-                    to={item.to}
-                    className={({ isActive }) =>
-                      `${isActive ? activeClass : inactiveClass} px-3 py-2 text-sm lg:text-base font-medium transition-colors duration-300`
-                    }
-                  >
-                    {item.name}
-                    <motion.span
-                      variants={underlineVariants}
-                      initial={false}
-                      animate={location.pathname === item.to ? "visible" : "hidden"}
-                      className="absolute left-0 bottom-0 w-full h-0.5 bg-yellow-600 origin-left"
-                    />
-                    <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-yellow-600 transition-all duration-300 group-hover:w-full" />
-                  </NavLink>
-                </motion.div>
-              ))}
-              <motion.button
-                variants={itemVariants}
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: '0 5px 15px rgba(234, 179, 8, 0.4)'
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="ml-2 lg:ml-6 bg-yellow-500 hover:bg-yellow-600 text-white px-4 lg:px-6 py-1.5 lg:py-2 rounded-full font-medium transition-all duration-300 shadow-md"
-                onClick={() => navigate("/enquiry")}
+        <div className="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:h-20 lg:px-8">
+          <Link to="/" onClick={() => setOpen(false)} className={`flex min-h-11 shrink-0 items-center rounded-sm text-xl font-extrabold tracking-tight sm:text-2xl ${focusRing}`}>
+            MERRY BERRY
+          </Link>
+          <div className="hidden items-center gap-2 lg:flex xl:gap-4">
+            {links.map(({ name, to }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === "/"}
+                className={`relative flex min-h-11 items-center rounded-sm px-3 text-sm font-semibold text-stone-800 hover:text-amber-800 aria-[current=page]:text-amber-800 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-1 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-amber-600 xl:text-base ${focusRing}`}
               >
-                Enquiry
-              </motion.button>
-            </motion.div>
-
-            {/* Mobile Menu Button */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="md:hidden flex items-center"
-            >
-              <button
-                onClick={toggleMenu}
-                className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-yellow-600 focus:outline-none transition"
-              >
-                {isMenuOpen ? <X className="h-7 w-7 z-50" /> : <Menu className="h-7 w-7" />}
-              </button>
-            </motion.div>
+                {name}
+              </NavLink>
+            ))}
+            <Link to="/enquiry" className={`ml-2 flex min-h-11 items-center rounded-full bg-amber-300 px-5 font-semibold text-[#2d211b] hover:bg-amber-400 ${focusRing}`}>
+              Enquiry
+            </Link>
           </div>
+          <button
+            ref={toggle}
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-site-menu"
+            onClick={() => setOpen((visible) => !visible)}
+            className={`grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-stone-800 hover:bg-amber-50 lg:hidden ${focusRing}`}
+          >
+            {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+          </button>
         </div>
 
-        {/* Bottom Border: Curve disappears on scroll */}
-        {!scrolled && (
-          <div className="absolute -bottom-[30px] left-0 w-full overflow-hidden leading-none z-0">
-            <svg
-              className="relative block w-full h-10 drop-shadow-[0_3px_3px_rgba(0,0,0,0.15)]
-                sm:drop-shadow-[0_4px_4px_rgba(0,0,0,0.2)]
-                md:drop-shadow-[0_6px_6px_rgba(0,0,0,0.25)] rotate-180"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 1440 80"
-              preserveAspectRatio="none"
-            >
-              <path
-                fill="#ffffff"
-                d="M0,40 Q45,0 90,40 T180,40 T270,40 T360,40 T450,40 T540,40 T630,40 T720,40 T810,40 T900,40 T990,40 T1080,40 T1170,40 T1260,40 T1350,40 T1440,40 V80 H0 Z"
-              />
+        {!open && !scrolled && (
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-0 w-full overflow-hidden leading-none lg:-bottom-[30px]">
+            <svg className="block h-8 w-full rotate-180 drop-shadow-[0_3px_3px_rgba(0,0,0,0.12)] lg:h-10" viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path fill="white" d="M0,40 Q45,0 90,40 T180,40 T270,40 T360,40 T450,40 T540,40 T630,40 T720,40 T810,40 T900,40 T990,40 T1080,40 T1170,40 T1260,40 T1350,40 T1440,40 V80 H0 Z" />
             </svg>
           </div>
         )}
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -50 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="md:hidden fixed inset-0 bg-white z-40 overflow-y-auto pt-20 pb-12 px-6"
-              style={{ marginTop: '4rem' }}
-            >
-              <motion.div
-                className="flex flex-col space-y-6 items-center"
-                initial="hidden"
-                animate="visible"
-                variants={containerVariants}
-              >
-                {navItems.map((item) => (
-                  <motion.div
-                    key={item.name}
-                    variants={itemVariants}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-full text-center"
-                  >
-                    <NavLink
-                      to={item.to}
-                      onClick={toggleMenu}
-                      className={({ isActive }) =>
-                        `${isActive ? 'text-yellow-600 font-bold' : 'text-gray-800'} text-xl hover:text-yellow-600 transition-colors block py-3`
-                      }
-                    >
-                      {item.name}
-                      {location.pathname === item.to && (
-                        <motion.span
-                          layoutId="mobileUnderline"
-                          className="block mx-auto w-1/4 h-0.5 bg-yellow-600 mt-1"
-                          initial={false}
-                          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        />
-                      )}
-                    </NavLink>
-                  </motion.div>
-                ))}
-                <motion.button
-                  variants={itemVariants}
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: '0 5px 15px rgba(234, 179, 8, 0.4)'
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  className="mt-4 bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-2.5 rounded-full text-lg font-medium transition-all duration-300 shadow-md"
-                  onClick={() => navigate("/enquiry")}
+        {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-x-0 bottom-0 top-16 touch-none bg-[#2d211b]/35 lg:hidden" />}
+        <div
+          id="mobile-site-menu"
+          hidden={!open}
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain rounded-b-3xl border-t border-[#eadcc7] bg-white px-4 pb-5 pt-3 shadow-lg sm:px-6 lg:hidden"
+        >
+          <ul className="mx-auto grid max-w-2xl gap-1 sm:grid-cols-2">
+            {sitePages.map(({ name, to }) => (
+              <li key={to} className="min-w-0">
+                <NavLink
+                  to={to}
+                  end={to === "/"}
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-11 items-center justify-between gap-2 rounded-xl px-4 py-2 font-semibold hover:bg-[#fff3d8] aria-[current=page]:bg-[#ffedc1] aria-[current=page]:text-[#73321b] ${focusRing}`}
                 >
-                  Enquiry
-                </motion.button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-
-      {/* Padding for Fixed Navbar */}
-      <div className="pt-20"></div>
+                  {name}<ArrowUpRight size={16} aria-hidden="true" className="text-[#8d4b2b]" />
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <div role="group" aria-label="Contact and social links" className="mx-auto mt-3 flex max-w-2xl flex-wrap items-center gap-2 border-t border-[#eadcc7] pt-3">
+            {contactLinks.map(({ name, href, icon, external }) => (
+              <a key={name} aria-label={name} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className={`grid size-11 place-items-center rounded-full bg-[#fff3d8] text-[#73321b] hover:bg-amber-200 ${focusRing}`}>
+                {createElement(icon, { size: 19, "aria-hidden": true })}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+      <div aria-hidden="true" className="h-16 lg:h-20" />
     </>
   );
-};
-
-export default Navbar;
+}

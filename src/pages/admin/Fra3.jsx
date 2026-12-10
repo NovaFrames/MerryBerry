@@ -194,7 +194,7 @@ const Fra3 = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="bg-gray-50 p-2 sm:p-4 lg:p-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
         <div>
@@ -313,7 +313,7 @@ const Fra3 = () => {
       {/* Add Modal */}
       {modalOpen && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
-          <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-2xl relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-2xl relative max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <button
               onClick={closeAllModals}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100"
@@ -407,7 +407,7 @@ const Fra3 = () => {
       {/* Edit Modal */}
       {editModal && selectedCard && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
-          <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-2xl relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-2xl relative max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <button
               onClick={closeAllModals}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100"

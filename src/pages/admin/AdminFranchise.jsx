@@ -20,7 +20,7 @@ const AdminFranchise = () => {
   };
 
   return (
-    <div className="w-full p-6 bg-gray-50 min-h-screen">
+    <div className="w-full bg-gray-50 p-2 sm:p-4 lg:p-6">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-800">Franchise Admin Panel</h1>
@@ -28,10 +28,10 @@ const AdminFranchise = () => {
       </div>
       
       {/* Tabs with improved styling */}
-      <div className="flex space-x-2">
+      <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setActiveTab("franchise")}
-          className={`px-5 py-3 text-sm font-medium rounded-xl transition-all duration-300 flex items-center ${
+          className={`min-h-11 px-2.5 py-2 text-sm sm:px-5 font-medium rounded-xl transition-all duration-300 flex items-center ${
             activeTab === "franchise"
               ? "bg-amber-500 text-white shadow-md"
               : "text-gray-600 hover:text-amber-600 hover:bg-amber-50"
@@ -45,7 +45,7 @@ const AdminFranchise = () => {
 
         <button
           onClick={() => setActiveTab("features")}
-          className={`px-5 py-3 text-sm font-medium rounded-xl transition-all duration-300 flex items-center ${
+          className={`min-h-11 px-2.5 py-2 text-sm sm:px-5 font-medium rounded-xl transition-all duration-300 flex items-center ${
             activeTab === "features"
               ? "bg-amber-500 text-white shadow-md"
               : "text-gray-600 hover:text-amber-600 hover:bg-amber-50"
@@ -59,7 +59,7 @@ const AdminFranchise = () => {
 
         <button
           onClick={() => setActiveTab("cards")}
-          className={`px-5 py-3 text-sm font-medium rounded-xl transition-all duration-300 flex items-center ${
+          className={`min-h-11 px-2.5 py-2 text-sm sm:px-5 font-medium rounded-xl transition-all duration-300 flex items-center ${
             activeTab === "cards"
               ? "bg-amber-500 text-white shadow-md"
               : "text-gray-600 hover:text-amber-600 hover:bg-amber-50"

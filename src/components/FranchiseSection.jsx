@@ -1,92 +1,35 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import one from '../assets/franchise/franchise1.png'
-import two from '../assets/franchise/franchise3.png'
-import three from '../assets/franchise/franchise4.png'
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import ammapet from "../assets/franchise/franchise1.png";
+import yercaud from "../assets/franchise/franchise3.png";
+import hasthampatti from "../assets/franchise/franchise4.png";
 
 const franchises = [
-  {
-    name: "Ammapet Branch",
-    img: one,
-    location: "salem, Tamil Nadu",
-  },
-  {
-    name: "Yercaud Branch",
-    img: two,
-    location: "salem, Tamil Nadu",
-  },
-  {
-    name: "Hasthampatti Branch",
-    img: three,
-    location: "salem, Tamil Nadu",
-  },
+  { name: "Ammapet Branch", image: ammapet },
+  { name: "Yercaud Branch", image: yercaud },
+  { name: "Hasthampatti Branch", image: hasthampatti },
 ];
 
-const FranchiseCard = ({ name, img, location }) => (
-  <div className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition relative group">
-    {/* Image */}
-    <img
-      src={img}
-      alt={name}
-      className="w-full h-[450px] object-cover"
-    />
-
-    {/* Overlay */}
-    <div className="absolute inset-0 bg-black/50 flex items-center justify-center translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out">
-      <span className="text-white text-lg font-semibold">
-        {name}
-      </span>
-    </div>
-
-    {/* Bottom Info */}
-    <div className="border-t-2 border-amber-400 py-3 text-center">
-      <h3 className="text-black font-bold text-lg">{name}</h3>
-      <p className="text-black text-sm">{location}</p>
-    </div>
-  </div>
-);
-
-const FranchiseSection = () => {
-  const navigate = useNavigate();
+export default function FranchiseSection() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      {/* Heading */}
-      <div className="text-center mb-12">
-        <span className="text-amber-500 font-semibold text-sm">
-          Our Franchise
-        </span>
-        <h2 className="text-4xl font-bold text-gray-800 mb-3">
-          Meet Our Franchise Partners
-        </h2>
-        <p className="text-gray-600 max-w-2xl mx-auto text-sm">
-          Partnering with us across different locations to bring our
-          handcrafted flavors closer to you.
-        </p>
+    <section aria-labelledby="franchise-branches-heading" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <h2 id="franchise-branches-heading" className="text-2xl font-extrabold tracking-tight sm:text-4xl">Meet our franchise partners</h2>
+        <Link to="/franchise" className="inline-flex min-h-11 items-center gap-1 rounded-sm font-semibold text-[#73321b] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+          View franchises <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
       </div>
-
-      {/* Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {franchises.map((item, index) => (
-          <FranchiseCard
-            key={index}
-            name={item.name}
-            img={item.img}
-            location={item.location}
-          />
+      <div className="grid gap-3 sm:grid-cols-3 lg:gap-5">
+        {franchises.map(({ name, image }) => (
+          <article key={name} className="grid grid-cols-[6rem_minmax(0,1fr)] items-center overflow-hidden rounded-2xl border border-[#eadcc7] bg-white sm:block">
+            <img src={image} alt="" loading="lazy" className="h-21 w-full object-cover sm:aspect-[4/3] sm:h-auto" />
+            <div className="p-3 sm:p-4">
+              <h3 className="font-bold sm:text-lg">{name}</h3>
+              <p className="text-sm text-[#634735]">Salem, Tamil Nadu</p>
+            </div>
+          </article>
         ))}
       </div>
-
-      {/* Centered Button */}
-      <div className="flex justify-center">
-        <button 
-        onClick={()=>{navigate('/franchise')}}
-        className="mt-6 px-5 sm:px-6 py-2 sm:py-3 cursor-pointer bg-orange-500 hover:bg-orange-600 text-white rounded-full text-sm sm:text-base">
-          View All
-        </button>
-      </div>
-
     </section>
   );
-};
-
-export default FranchiseSection;
+}

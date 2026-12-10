@@ -46,7 +46,7 @@ function HomeHero() {
 
   return (
     <header
-      className="pb-7 pt-10 text-[#2d211b] motion-safe:transition-colors motion-safe:duration-500 sm:pb-9 sm:pt-12 lg:pb-11"
+      className="pb-5 pt-8 text-[#2d211b] motion-safe:transition-colors motion-safe:duration-500 sm:pb-9 sm:pt-12 lg:pb-11"
       style={{ backgroundColor: active.color, '--hero-ink': active.ink }}
     >
       <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 lg:px-8">
@@ -85,7 +85,7 @@ function HomeHero() {
             id="home-featured-food"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="relative isolate aspect-[1.4] sm:aspect-[1.65] lg:aspect-[1.5]"
+            className="relative isolate aspect-[1.55] sm:aspect-[1.65] lg:aspect-[1.5]"
           >
             <AnimatePresence initial={false}>
               <Motion.div
@@ -121,7 +121,7 @@ function HomeHero() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 sm:mt-3">
+          <div className="mt-2 flex items-stretch justify-center gap-1.5 sm:mt-3 sm:gap-2">
             {slides.map((slide, index) => (
               <button
                 key={slide.name}
@@ -130,7 +130,7 @@ function HomeHero() {
                 aria-pressed={activeIndex === index}
                 onFocus={() => setHasFocus(true)}
                 onClick={() => setActiveIndex(index)}
-                className="min-h-10 cursor-pointer rounded-full border border-black/10 bg-white/65 px-3 text-xs font-semibold motion-safe:transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)] aria-pressed:border-transparent aria-pressed:bg-[var(--hero-ink)] aria-pressed:text-white sm:px-4 sm:text-sm"
+                className="min-h-11 min-w-0 flex-1 cursor-pointer rounded-2xl border border-black/10 bg-white/65 px-1.5 py-1 text-xs leading-tight sm:flex-none sm:rounded-full font-semibold motion-safe:transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)] aria-pressed:border-transparent aria-pressed:bg-[var(--hero-ink)] aria-pressed:text-white sm:px-4 sm:text-sm"
               >
                 {slide.name}
               </button>
@@ -142,7 +142,7 @@ function HomeHero() {
                 title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
                 onFocus={() => setHasFocus(false)}
                 onClick={() => setIsPaused((paused) => !paused)}
-                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/65 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)]"
+                className="grid size-11 shrink-0 cursor-pointer self-center place-items-center rounded-full border border-black/10 bg-white/65 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)]"
               >
                 {isPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
               </button>

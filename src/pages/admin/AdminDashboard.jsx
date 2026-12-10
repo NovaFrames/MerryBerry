@@ -78,26 +78,36 @@ const Dashboard = () => {
 
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div
+      className="flex h-dvh bg-gray-50"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setIsMobileMenuOpen(false);
+      }}
+    >
       {/* Mobile menu button */}
       <button 
-        className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-amber-500 text-white shadow-md"
+        className="fixed left-3 top-3 z-50 grid size-11 place-items-center rounded-lg bg-amber-500 text-white shadow-md lg:hidden"
+        type="button"
+        aria-label={isMobileMenuOpen ? "Close dashboard menu" : "Open dashboard menu"}
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="dashboard-sidebar"
         onClick={toggleMobileMenu}
       >
-        <Menu size={20} />
+        {isMobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>
 
       {/* Overlay for mobile */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+          className="fixed inset-0 z-40 touch-none bg-black/50 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
-        ></div>
+          aria-hidden="true"
+        />
       )}
 
       {/* Sidebar */}
-      <div className={`${isCollapsed ? 'w-20' : 'w-64'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'} fixed md:relative bg-white text-gray-800 flex flex-col transition-all duration-300 z-40 h-full shadow-lg border-r border-gray-200`}>
-        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+      <div id="dashboard-sidebar" className={`${isCollapsed ? "lg:w-20" : "lg:w-64"} ${isMobileMenuOpen ? "visible translate-x-0" : "invisible -translate-x-full"} fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-gray-200 bg-white pt-14 text-gray-800 shadow-lg motion-safe:transition-transform lg:visible lg:relative lg:translate-x-0 lg:pt-0`}>
+        <div className="flex items-center justify-between border-b border-gray-200 p-4">
           {!isCollapsed && (
             <h2 className="text-2xl font-bold flex items-center">
               <span className="bg-amber-500 text-white p-1 rounded mr-2">
@@ -113,7 +123,8 @@ const Dashboard = () => {
           )}
           <button 
             onClick={toggleSidebar}
-            className="p-2 rounded-full text-gray-500"
+            className="hidden rounded-full p-2 text-gray-500 lg:block"
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
           </button>
@@ -135,7 +146,7 @@ const Dashboard = () => {
                 <span className={`flex items-center justify-center ${isActive ? "text-amber-600" : "text-gray-500"}`}>
                   {item.icon}
                 </span>
-                {!isCollapsed && <span className="ml-3 font-medium">{item.label}</span>}
+                <span className={`ml-3 font-medium ${isCollapsed ? "lg:hidden" : ""}`}>{item.label}</span>
               </button>
             );
           })}
@@ -164,12 +175,12 @@ const Dashboard = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden md:ml-0 ml-0">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-6 bg-gray-50">
+        <main className="min-w-0 flex-1 overflow-y-auto bg-gray-50 px-3 pb-4 pt-17 sm:px-5 lg:p-6">
           {!isDashboardHome && (
-            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-2 shadow-sm sm:p-4 lg:p-6">
               <Outlet />
             </div>
           )}

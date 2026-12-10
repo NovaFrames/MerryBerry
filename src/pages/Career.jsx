@@ -43,14 +43,14 @@ function JobCard({ job, background, onApply }) {
 
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#eadcc7] bg-white">
-      <div className={`grid h-44 place-items-center overflow-hidden ${background}`}>
+      <div className={`grid h-36 place-items-center overflow-hidden sm:h-44 ${background}`}>
         {rolePhoto ? (
-          <img src={rolePhoto.src} alt={rolePhoto.alt} className="h-44 w-full object-cover" loading="lazy" />
+          <img src={rolePhoto.src} alt={rolePhoto.alt} className="h-36 w-full object-cover sm:h-44" loading="lazy" />
         ) : listingImage ? (
           <ImageWithFallback
             src={listingImage}
             alt=""
-            className="h-38 w-full px-4 object-contain"
+            className="h-32 w-full px-4 object-contain sm:h-38"
             loading="lazy"
           />
         ) : (
@@ -143,7 +143,7 @@ export default function Career() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fff9ef] pb-14 pt-10 text-[#2d211b] sm:pb-20 sm:pt-12">
+    <main className="min-h-screen bg-[#fff9ef] pb-10 pt-8 text-[#2d211b] sm:pb-14 sm:pt-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="relative isolate grid overflow-hidden rounded-[2rem] bg-[#ffedc1] md:grid-cols-[1.12fr_0.88fr] md:items-center">
           <div className="relative z-10 px-6 pt-7 sm:px-10 sm:pt-9 md:py-10 lg:px-14">
@@ -177,8 +177,8 @@ export default function Career() {
               )}
             </div>
             {jobs.length > 0 && (
-              <div className="flex w-full flex-wrap gap-2.5 sm:w-auto">
-                <div className="relative min-w-40 flex-1 sm:flex-none">
+              <div className="grid w-full min-w-0 gap-2 min-[375px]:grid-flow-col min-[375px]:auto-cols-fr sm:w-auto">
+                <div className="relative min-w-0">
                   <Search size={17} aria-hidden="true" className="pointer-events-none absolute left-3 top-3.5 text-stone-500" />
                   <input
                     type="search"
@@ -186,7 +186,7 @@ export default function Career() {
                     placeholder="Search roles"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    className="min-h-11 w-full rounded-xl border border-[#e5d5bf] bg-white py-2 pl-9 pr-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f]"
+                    className="min-h-11 w-full rounded-xl border border-[#e5d5bf] bg-white py-2 pl-9 pr-3 text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f]"
                   />
                 </div>
                 {locations.length > 1 && (
@@ -194,7 +194,7 @@ export default function Career() {
                     aria-label="Filter by location"
                     value={location}
                     onChange={(event) => setLocation(event.target.value)}
-                    className="min-h-11 min-w-36 flex-1 cursor-pointer rounded-xl border border-[#e5d5bf] bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f] sm:flex-none"
+                    className="min-h-11 w-full min-w-0 cursor-pointer rounded-xl border border-[#e5d5bf] bg-white px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f]"
                   >
                     <option value="">All locations</option>
                     {locations.map((place) => <option key={place}>{place}</option>)}

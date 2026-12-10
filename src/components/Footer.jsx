@@ -1,142 +1,43 @@
-import { Clock, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import { createElement } from "react";
+import { Clock, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { contactLinks, sitePages } from "../utils/siteLinks";
 
-// Footer data config
-const footerData = {
-
-  brand: {
-    logo: "https://cdn-icons-png.flaticon.com/512/3075/3075977.png",
-    name: "Merry Berry",
-    description:
-      "A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring",
-  },
-  socials: [
-    { icon: <Facebook />, href: "#", color: "#f4a025" },
-    { icon: <Instagram />, href: "#", color: "#f4a025" },
-    { icon: <Twitter />, href: "#", color: "#f4a025" },
-    { icon: <Youtube />, href: "#", color: "#f4a025" },
-  ],
-  quickLinks: [
-    { name: "About", href: "about" },
-    { name: "Product", href: "products" },
-    { name: "Franchise", href: "franchise" },
-    { name: "Career", href: "career" },
-    { name: "Contact", href: "contact" },
-  ],
-  highlights: {
-    title: "Why Choose Us",
-    points: [
-      "Freshness",
-      "Quality",
-      "Variety",
-      "Service",
-      "Trust",
-    ],
-  },
-  workHours: {
-    time: "Everyday 10 AM - 9 PM",
-    note: "A wonderful serenity has taken possession of my entire soul",
-    button: { text: "Contact Us", href: "enquiry" },
-  },
-};
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#954421]";
 
 export default function Footer() {
-  const navigate = useNavigate();
   return (
-    <footer className="relative z-50 bg-[#fff9f0] pt-20 pb-8">
-      {/* Curve Border */}
-      {/* <div className="absolute top-0 left-0 w-full overflow-hidden leading-none z-0">
-        <svg
-          className="relative block w-full h-10 rotate-180"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1440 80"
-          preserveAspectRatio="none"
-        >
-          <path
-            fill="#ffffff"
-            d="M0,40 Q45,0 90,40 T180,40 T270,40 T360,40 T450,40 T540,40 T630,40 T720,40 T810,40 T900,40 T990,40 T1080,40 T1170,40 T1260,40 T1350,40 T1440,40 V80 H0 Z"
-          />
-        </svg>
-      </div> */}
-
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
-        {/* Logo & Social */}
-        <div>
-          <div className="flex items-center gap-2 mb-4">
-            <img
-              src={footerData.brand.logo}
-              alt={`${footerData.brand.name} Logo`}
-              className="w-12 h-12"
-            />
-            <h2 className="text-xl font-bold text-gray-800 tracking-wide">
-              {footerData.brand.name}
-            </h2>
-          </div>
-          <p className="text-gray-600 mb-4">{footerData.brand.description}</p>
-          <div className="flex gap-3">
-            {footerData.socials.map((social, i) => (
-              <a
-                key={i}
-                href={social.href}
-                className="p-2 rounded-full text-white"
-                style={{ backgroundColor: social.color }}
-              >
-                {social.icon}
+    <footer className="border-t border-[#eadcc7] bg-[#fff3dd] text-[#2d211b]">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 sm:gap-7 sm:px-6 md:grid-cols-[1.15fr_1fr_1fr] md:py-9 lg:px-8">
+        <div className="col-span-2 md:col-span-1">
+          <Link to="/" className={`inline-flex min-h-11 items-center rounded-sm text-xl font-extrabold tracking-tight ${focusRing}`}>MERRY BERRY</Link>
+          <p className="text-sm text-[#634735]">Ice cream, fried chicken and shakes.</p>
+          <div role="group" aria-label="Social links" className="mt-3 flex flex-wrap gap-2">
+            {contactLinks.map(({ name, href, icon, external }) => (
+              <a key={name} href={href} aria-label={name} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className={`grid size-11 place-items-center rounded-full border border-[#e5c79d] bg-white text-[#73321b] hover:bg-[#ffedc1] ${focusRing}`}>
+                {createElement(icon, { size: 18, "aria-hidden": true })}
               </a>
             ))}
           </div>
         </div>
-
-        {/* Highlights Section */}
-        <div>
-          <h3 className="text-lg font-bold text-gray-800 mb-4 relative">
-            {footerData.highlights.title}
-            <span className="block w-10 h-[2px] bg-[#f4a025] mt-1"></span>
-          </h3>
-          <ul className="space-y-2 text-gray-600 list-disc list-inside">
-            {footerData.highlights.points.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-lg font-bold text-gray-800 mb-4 relative">
-            Quick Link
-            <span className="block w-10 h-[2px] bg-[#f4a025] mt-1"></span>
-          </h3>
-          <ul className="space-y-2 text-gray-600">
-            {footerData.quickLinks.map((link, i) => (
-              <li key={i}>
-                <span onClick={() => (navigate(link.href))} className="cursor-pointer">{link.name}</span>
+        <nav aria-label="Footer navigation" className="min-w-0">
+          <h2 className="font-bold">Explore</h2>
+          <ul className="mt-2 grid md:grid-cols-2">
+            {sitePages.slice(1).map(({ name, to }) => (
+              <li key={to}>
+                <Link to={to} className={`inline-flex min-h-11 items-center rounded-sm font-medium text-[#634735] hover:text-[#73321b] hover:underline ${focusRing}`}>{name}</Link>
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* Work Hours */}
-        <div>
-          <h3 className="text-lg font-bold text-gray-800 mb-4 relative">
-            Work Hours
-            <span className="block w-10 h-[2px] bg-[#f4a025] mt-1"></span>
-          </h3>
-          <div className="flex items-center gap-2 text-gray-700 mb-2">
-            <Clock className="text-[#f4a025]" />
-            {footerData.workHours.time}
-          </div>
-          <p className="text-gray-600 mb-4">{footerData.workHours.note}</p>
-          <span onClick={() => (navigate(footerData.workHours.button.href))} className="cursor-pointer bg-[#f4a025] text-white py-2 px-5 rounded-full hover:bg-[#e38f1d]">
-            {footerData.workHours.button.text}</span>
+        </nav>
+        <div className="min-w-0">
+          <h2 className="font-bold">Visit us</h2>
+          <p className="mt-3 flex items-start gap-1.5 text-sm text-[#634735]"><MapPin size={17} aria-hidden="true" className="shrink-0" /> Salem, Tamil Nadu</p>
+          <p className="mt-2 flex items-start gap-1.5 text-sm text-[#634735]"><Clock size={17} aria-hidden="true" className="shrink-0" /> Daily, 10 AM–9 PM</p>
+          <Link to="/enquiry#visit" className={`mt-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-[#73321b] underline underline-offset-3 ${focusRing}`}>View location</Link>
         </div>
       </div>
-
-      {/* Bottom */}
-      <div className="border-t border-gray-200 mt-8 pt-4 text-center text-gray-500 text-sm">
-        {footerData.brand.name} <br />
-        Copyright © {new Date().getFullYear()}. All rights reserved.
-      </div>
+      <p className="border-t border-[#eadcc7] px-4 py-3 text-center text-xs text-[#634735]">© {new Date().getFullYear()} Merry Berry</p>
     </footer>
   );
 }

@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, useLocation, Navigate, matchPath } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
-import Franchise from './pages/Franchise';
 import Career from './pages/Career';
 import Enquiry from './pages/Enquiry';
 import Navbar from './components/Navbar';
@@ -21,10 +20,12 @@ import Footer from './components/Footer.jsx';
 
 // Scroll to top on route change
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 };
 
@@ -52,11 +53,11 @@ const AppRoutes = () => {
 
   return (
     <>
-      <ScrollToTop />
       {loading && !isProductPage ? (
         <IceCreamFriedChickenLoader />
       ) : (
         <>
+          <ScrollToTop />
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Layout />}>

@@ -95,7 +95,7 @@ const Fra2 = () => {
   });
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 p-2 sm:p-4 lg:p-6">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">Features Management</h1>
@@ -105,7 +105,7 @@ const Fra2 = () => {
       {/* Controls */}
       <div className="bg-white rounded-xl p-6 shadow-md mb-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+          <div className="flex flex-col flex-wrap gap-3 sm:flex-row w-full md:w-auto">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
               <input
@@ -221,7 +221,7 @@ const Fra2 = () => {
       {/* Add/Edit Modal */}
       {openModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/60 z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg relative max-h-[calc(100dvh-2rem)] overflow-y-auto">
             {/* Header */}
             <div className="sticky top-0 bg-white border-b border-gray-200 rounded-t-2xl p-6 flex justify-between items-center">
               <h2 className="text-xl font-bold text-gray-800">
@@ -328,7 +328,7 @@ const Fra2 = () => {
       {/* View Modal */}
       {viewModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/60 z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg relative max-h-[calc(100dvh-2rem)] overflow-y-auto">
             {/* Header */}
             <div className="sticky top-0 bg-white border-b border-gray-200 rounded-t-2xl p-6 flex justify-between items-center">
               <h2 className="text-xl font-bold text-gray-800">Feature Details</h2>

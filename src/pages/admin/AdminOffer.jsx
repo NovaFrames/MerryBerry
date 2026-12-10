@@ -192,7 +192,7 @@ const Offers = () => {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 p-2 sm:p-4 lg:p-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <h1 className="text-2xl md:text-3xl font-bold text-gray-800">Offers Management</h1>
@@ -277,7 +277,7 @@ const Offers = () => {
 
       {/* Table */}
       <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
-        <div className="overflow-x-auto">
+        <div className="max-w-full overflow-x-auto overscroll-x-contain">
           <table className="w-full">
             <thead>
               <tr className="bg-gray-50 text-left border-b border-gray-200">
@@ -372,7 +372,7 @@ const Offers = () => {
       {/* Add Offer Modal */}
       {openModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/60 z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl relative p-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl relative p-6 max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <button
               onClick={() => setOpenModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-rose-500 transition"
@@ -511,7 +511,7 @@ const Offers = () => {
       {/* View Offer Modal */}
       {viewModal && selectedOffer && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/60 z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl relative p-6">
+          <div className="bg-white rounded-2xl shadow-xl relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto p-4 sm:p-6">
             <button
               onClick={() => setViewModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-rose-500 transition"
@@ -592,7 +592,7 @@ const Offers = () => {
       {/* Edit Offer Modal */}
       {editModal && selectedOffer && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/60 z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-3xl relative p-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-3xl relative p-6 max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <button
               onClick={() => setEditModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-rose-500 transition"

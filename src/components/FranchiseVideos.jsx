@@ -43,7 +43,7 @@ export default function FranchiseVideos() {
             </button>
           )}
         </div>
-        <div role="group" aria-label="Choose an outlet video" className="grid content-start gap-2">
+        <div role="group" aria-label="Choose an outlet video" className="grid content-start gap-2 min-[375px]:grid-cols-2 md:grid-cols-1">
           {videos.map((video) => (
             <button
               type="button"
@@ -55,7 +55,7 @@ export default function FranchiseVideos() {
                 setSelected(video);
                 setIsPlaying(false);
               }}
-              className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#eadcc7] bg-white px-4 py-2 text-left font-semibold hover:border-[#bd794d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73321b] aria-pressed:border-[#d29a5a] aria-pressed:bg-[#ffedc1]"
+              className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#eadcc7] bg-white px-3 py-2 text-left text-sm font-semibold sm:px-4 sm:text-base hover:border-[#bd794d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73321b] aria-pressed:border-[#d29a5a] aria-pressed:bg-[#ffedc1]"
             >
               {video.name}
               <Play size={15} aria-hidden="true" className="shrink-0" />

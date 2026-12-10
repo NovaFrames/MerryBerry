@@ -104,18 +104,18 @@ export default function Product() {
   const activeCategory = sections.some(({ id }) => id === selectedCategory) ? selectedCategory : null;
 
   return (
-    <main className="min-h-screen bg-[#fff9ef] pb-20 pt-12 text-[#2d211b] sm:pt-14">
+    <main className="min-h-screen bg-[#fff9ef] pb-10 pt-8 text-[#2d211b] sm:pb-14 sm:pt-11">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="relative isolate grid overflow-hidden rounded-[2rem] bg-[#ffedb8] px-6 pt-8 sm:px-10 md:min-h-72 md:grid-cols-[1.1fr_1fr] md:items-center md:py-9 lg:px-14">
+        <header className="relative isolate grid overflow-hidden rounded-[2rem] bg-[#ffedb8] px-5 pt-6 sm:px-10 md:min-h-72 md:grid-cols-[1.1fr_1fr] md:items-center md:py-9 lg:px-14">
           <div className="relative z-10">
-            <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="text-[clamp(2.25rem,8vw,4.5rem)] font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
               Food Gallery
             </h1>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-[#634735] sm:text-lg">
               From loaded sundaes and thick milkshakes to crispy fried chicken.
             </p>
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative mx-auto h-36 w-full max-w-md sm:h-44 md:h-56">
+          <div aria-hidden="true" className="pointer-events-none relative mx-auto h-26 w-full max-w-md sm:h-44 md:h-56">
             <div className="absolute -bottom-20 left-1/2 size-64 -translate-x-1/2 rounded-full bg-[#ffd572] md:-bottom-32 md:size-[23rem]" />
             <img src={chicken} alt="" className="absolute bottom-1 left-[8%] h-[77%] w-[48%] -rotate-8 object-contain drop-shadow-xl md:bottom-0" />
             <img src={iceCream} alt="" className="absolute bottom-1 right-[6%] h-[95%] w-[52%] rotate-8 object-contain drop-shadow-xl md:-bottom-2" />
@@ -127,14 +127,14 @@ export default function Product() {
         )}
 
         {sections.length > 0 && (
-          <div role="group" aria-label="Filter by category" className="mt-7 flex flex-wrap gap-2.5 sm:mt-9">
+          <div role="group" aria-label="Filter by category" className="mt-5 flex gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 sm:mt-8 sm:flex-wrap sm:overflow-visible">
             {[{ id: null, name: "All items" }, ...sections].map(({ id, name }) => (
               <button
                 key={id ?? "all"}
                 type="button"
                 aria-pressed={activeCategory === id}
                 onClick={() => setSelectedCategory(id)}
-                className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#e7d8c2] bg-white px-3.5 py-2 text-sm font-semibold transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 aria-pressed:border-amber-400 aria-pressed:bg-amber-300 sm:px-4"
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#e7d8c2] bg-white px-3.5 py-2 text-sm font-semibold transition-colors hover:border-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 aria-pressed:border-amber-400 aria-pressed:bg-amber-300 sm:px-4"
               >
                 {id === null && <LayoutGrid size={15} aria-hidden="true" />}
                 {name}
@@ -143,7 +143,7 @@ export default function Product() {
           </div>
         )}
 
-        <div className="mt-9 space-y-12 sm:mt-11 sm:space-y-16">
+        <div className="mt-6 space-y-8 sm:mt-9 sm:space-y-12">
           {sections
             .filter((category) => activeCategory === null || activeCategory === category.id)
             .map((category) => (

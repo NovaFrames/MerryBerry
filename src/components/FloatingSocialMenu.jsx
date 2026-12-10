@@ -1,68 +1,38 @@
-import React, { useState } from "react";
+import { createElement, useRef, useState } from "react";
+import { Plus, X } from "lucide-react";
+import { contactLinks } from "../utils/siteLinks";
 
 export default function FloatingSocialMenu() {
   const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center">
-      {/* Social Icons Menu */}
-      {open && (
-        <div className="mb-3 flex flex-col items-center space-y-3 animate-fadeIn">
-          <a
-            href="https://www.instagram.com/merryberry.co.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition"
-          >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
-              alt="Instagram"
-              className="w-6 h-6 object-contain"
-            />
+    <div
+      className="fixed bottom-6 right-6 z-50 hidden flex-col items-center lg:flex"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <div id="floating-contact-links" hidden={!open} className={`${open ? "flex" : ""} mb-3 flex-col gap-2`}>
+        {contactLinks.map(({ name, href, icon, external }) => (
+          <a key={name} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} aria-label={name} className="grid size-11 place-items-center rounded-full border border-[#eadcc7] bg-white text-[#73321b] shadow-sm hover:bg-[#ffedc1] focus-visible:outline-2 focus-visible:outline-offset-2">
+            {createElement(icon, { size: 20, "aria-hidden": true })}
           </a>
-          <a
-            href="https://wa.me/9715768735?text=Hello%20sir%20,%20I%20visited%20your%20website%20and%20can%20I%20speak%20about%20Merry%20Berry"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition"
-          >
-            <img
-              src="https://static.vecteezy.com/system/resources/previews/016/716/480/non_2x/whatsapp-icon-free-png.png"
-              alt="WhatsApp"
-              className="w-6 h-6 object-contain"
-            />
-          </a>
-          <a
-            href="https://www.facebook.com/vinoth.merryberry"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition"
-          >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png"
-              alt="Facebook"
-              className="w-6 h-6 object-contain"
-            />
-          </a>
-          <a
-            href="mailto:franchise@merryberry.co.in"
-            className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition"
-          >
-            <img
-              src="https://img.favpng.com/3/19/25/gmail-icon-gmail-logo-in-iconic-colors-YnPpAcfN_t.jpg"
-              alt="Email"
-              className="w-6 h-6 object-contain"
-            />
-          </a>
-        </div>
-      )}
-
-      {/* Main Floating Button */}
+        ))}
+      </div>
       <button
-        onClick={() => setOpen(!open)}
-        className="w-14 h-14 rounded-full bg-yellow-600 shadow-xl flex items-center justify-center text-white text-2xl hover:bg-yellow-700 transition cursor-pointer"
+        ref={toggle}
+        type="button"
+        aria-label={open ? "Close contact links" : "Open contact links"}
+        aria-expanded={open}
+        aria-controls="floating-contact-links"
+        onClick={() => setOpen((visible) => !visible)}
+        className="grid size-12 cursor-pointer place-items-center rounded-full bg-amber-300 text-[#2d211b] shadow-md hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <h1 className="text-4xl">{open ? "×" : "+"}</h1>
+        {open ? <X size={23} aria-hidden="true" /> : <Plus size={23} aria-hidden="true" />}
       </button>
     </div>
   );

@@ -250,9 +250,9 @@ const AdminCareers = () => {
 
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
+    <div className="mx-auto max-w-7xl p-2 sm:p-4 lg:p-6">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold text-gray-800">Career Management</h1>
           <p className="text-gray-600 mt-1">Manage job postings and applications</p>
@@ -330,7 +330,7 @@ const AdminCareers = () => {
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
             <div className="relative">
               <MapPin size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
               <select
@@ -379,7 +379,7 @@ const AdminCareers = () => {
       </div>
 
       {/* Jobs Table */}
-      <div className="overflow-x-auto bg-white shadow rounded-xl">
+      <div className="max-w-full overflow-x-auto overscroll-x-contain bg-white shadow rounded-xl">
         <table className="min-w-full">
           <thead className="bg-gray-50">
             <tr>
@@ -456,7 +456,7 @@ const AdminCareers = () => {
       {/* Add/Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b">
               <h2 className="text-xl font-bold text-gray-800">
                 {editingId ? "Edit Job" : "Add Job"}
@@ -496,7 +496,7 @@ const AdminCareers = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
                   <input
@@ -637,7 +637,7 @@ const AdminCareers = () => {
                   <p className="text-lg font-semibold text-gray-900">{viewingJob.title}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <h3 className="text-sm font-medium text-gray-500">Location</h3>
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">

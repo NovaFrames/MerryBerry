@@ -1,6 +1,6 @@
-import { Calendar, User, Clock, ChevronRight, Star } from "lucide-react";
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { Calendar, User, Clock, Star } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion as Motion } from "framer-motion";
 import { getOffers } from "../utils/service";
 import ImageWithFallback from "./ImageWithFallback";
 
@@ -39,9 +39,9 @@ export default function SpecialOffers() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-white to-orange-50 text-center">
+    <section className="bg-gradient-to-b from-white to-orange-50 py-7 text-center sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <Motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -52,18 +52,18 @@ export default function SpecialOffers() {
           }}
         >
           <p className="text-orange-500 font-semibold tracking-wider">SPECIAL OFFERS</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4 mt-2">
+          <h2 className="mb-2 mt-1 text-3xl font-bold text-gray-800 sm:text-4xl md:text-5xl">
             Don't Miss Out!
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-12 text-lg">
+          <p className="mx-auto mb-5 max-w-2xl text-base text-gray-600 sm:mb-8 sm:text-lg">
             Treat yourself with our limited-time deals and seasonal specials. Grab
             your favorite ice cream offers before they melt away!
           </p>
-        </motion.div>
+        </Motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {offers.map((offer, index) => (
-            <motion.div
+            <Motion.div
               key={index}
               initial="hidden"
               animate="visible"
@@ -83,7 +83,8 @@ export default function SpecialOffers() {
                   <ImageWithFallback
                     src={offer.img}
                     alt={offer.title}
-                    className={`w-full h-64 object-cover transition-transform duration-500 ${
+                    loading="lazy"
+                    className={`aspect-[16/9] w-full object-cover transition-transform duration-500 ${
                       isHovering === index ? "scale-110" : "scale-100"
                     }`}
                   />
@@ -93,10 +94,10 @@ export default function SpecialOffers() {
                     </span>
                   </div>
                 </div>
-                <div className="p-6 flex-grow flex flex-col">
+                <div className="flex grow flex-col p-4 sm:p-5">
                   <div className="flex-grow">
                     <h3 className="text-xl font-bold text-gray-800 mb-2">{offer.title}</h3>
-                    <div className="flex items-center text-gray-500 text-sm mb-3">
+                    <div className="mb-3 flex flex-wrap items-center gap-y-1 text-sm text-gray-500">
                       <User className="w-4 h-4 mr-1" /> Ice Cream Hub
                       <Calendar className="w-4 h-4 ml-4 mr-1" /> {offer.date}
                     </div>
@@ -137,7 +138,7 @@ export default function SpecialOffers() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
       </div>

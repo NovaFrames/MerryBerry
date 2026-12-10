@@ -1,287 +1,126 @@
-import React, { useState } from 'react'
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle, ChefHat, IceCream, Heart } from 'lucide-react'
+import { createElement, useState } from "react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    message: ''
-  })
+const enquiryUrl = import.meta.env.VITE_ENQUIRY_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000/api/enquiry" : "/api/enquiry");
+const address = "Raj Towers, Brindavan Rd, near HDFC Bank, Fairlands, Salem, Tamil Nadu 636016";
+const details = [
+  { icon: Mail, title: "Email", value: "franchise@merryberry.co.in", href: "mailto:franchise@merryberry.co.in" },
+  { icon: Phone, title: "Phone", value: "+91 97877 30500", href: "tel:+919787730500" },
+  { icon: Clock, title: "Business hours", value: "Mon–Fri: 9 AM–6 PM\nSat: 10 AM–4 PM" },
+];
+const fieldClass = "mt-1 block min-h-11 w-full min-w-0 rounded-xl border border-[#dfceb7] bg-white px-3 py-2 text-base font-normal focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f]";
 
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+export default function Enquiry() {
+  const [status, setStatus] = useState("idle");
 
-  const handleInputChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsLoading(true)
-    setIsSubmitted(false)
+  async function submitEnquiry(event) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setStatus("sending");
 
     try {
-      const response = await fetch("http://localhost:5000/api/enquiry", {
+      const response = await fetch(enquiryUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      })
-
-      const result = await response.json()
-      if (result.success) {
-        setFormData({ name: '', email: '', phone: '', service: '', message: '' })
-        setIsSubmitted(true)
-      } else {
-        console.error(result.message || "Failed to send application")
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        setStatus("error");
+        return;
       }
-    } catch (err) {
-      console.error("Network error:", err)
-    } finally {
-      setIsLoading(false)
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
     }
   }
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: 'Email',
-      content: 'franchise@merryberry.co.in',
-      link: 'mailto:franchise@merryberry.co.in'
-    },
-    {
-      icon: Phone,
-      title: 'Phone',
-      content: '+91 97877 30500',
-      link: 'tel:+919787730500'
-    },
-    {
-      icon: MapPin,
-      title: 'Address',
-      content: 'Raj Towers, Brindavan Rd, near HDFC Bank, Fairlands, Salem, Tamil Nadu 636016',
-      link: null
-    },
-    {
-      icon: Clock,
-      title: 'Business Hours',
-      content: 'Mon - Fri: 9:00 AM - 6:00 PM\nSat: 10:00 AM - 4:00 PM',
-      link: null
-    }
-  ]
-
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden bg-black/50 text-white">
-        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        {/* Background Food Images */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="grid grid-cols-4 gap-4 h-full">
-            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=400&q=80" alt="" className="w-full h-full object-cover" />
-            <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=400&q=80" alt="" className="w-full h-full object-cover" />
-            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80" alt="" className="w-full h-full object-cover" />
-            <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=400&q=80" alt="" className="w-full h-full object-cover" />
-          </div>
+    <main className="bg-[#fff9ef] text-[#2d211b]">
+      <header className="bg-[#ffedc1] py-8 sm:py-11 lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-tight tracking-tight">Get in touch</h1>
+          <p className="mt-2 max-w-xl leading-relaxed text-[#634735] sm:text-lg">Send us a message about franchises, jobs or a general enquiry.</p>
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 py-40 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-pulse">
-            Get in <span className="text-yellow-300">Touch</span>
-          </h1>
-          <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed">
-            Where crispy meets creamy, and every bite is a celebration of flavor
-          </p>
-          <div className="mt-8 flex justify-center space-x-4">
-            <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-full p-3 animate-bounce">
-              <ChefHat className="w-8 h-8" />
-            </div>
-            <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-full p-3 animate-bounce" style={{ animationDelay: '0.2s' }}>
-              <IceCream className="w-8 h-8" />
-            </div>
-            <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-full p-3 animate-bounce" style={{ animationDelay: '0.4s' }}>
-              <Heart className="w-8 h-8" />
-            </div>
-          </div>
-        </div>
+      </header>
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-7 sm:px-6 sm:py-10 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-10 lg:px-8">
+        <section aria-labelledby="enquiry-form-heading" className="min-w-0 rounded-3xl border border-[#eadcc7] bg-white p-4 sm:p-6">
+          <h2 id="enquiry-form-heading" className="mb-4 text-2xl font-bold tracking-tight sm:text-3xl">Send a message</h2>
+          <form onSubmit={submitEnquiry}>
+            <fieldset disabled={status === "sending"} className="grid min-w-0 gap-4 sm:grid-cols-2">
+              <label className="min-w-0 text-sm font-semibold">
+                Full name
+                <input name="name" autoComplete="name" required className={fieldClass} />
+              </label>
+              <label className="min-w-0 text-sm font-semibold">
+                Email
+                <input name="email" type="email" autoComplete="email" required className={fieldClass} />
+              </label>
+              <label className="min-w-0 text-sm font-semibold">
+                Phone
+                <input name="phone" type="tel" autoComplete="tel" required className={fieldClass} />
+              </label>
+              <label className="min-w-0 text-sm font-semibold">
+                Enquiry type
+                <select name="service" required defaultValue="" className={fieldClass}>
+                  <option value="">Select a topic</option>
+                  <option value="Franchise">Franchise</option>
+                  <option value="Job">Job</option>
+                  <option value="Others">Other</option>
+                </select>
+              </label>
+              <label className="min-w-0 text-sm font-semibold sm:col-span-2">
+                Message
+                <textarea name="message" rows={4} required className={fieldClass} />
+              </label>
+              <button type="submit" className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#73321b] px-5 py-2 font-semibold text-white hover:bg-[#542515] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#73321b] disabled:cursor-wait disabled:opacity-65 sm:w-fit">
+                <Send size={17} aria-hidden="true" /> {status === "sending" ? "Sending…" : "Send message"}
+              </button>
+            </fieldset>
+            {status === "success" && <p role="status" className="mt-4 text-sm font-semibold text-green-800">Thanks. Your message has been sent.</p>}
+            {status === "error" && <p role="alert" className="mt-4 text-sm font-semibold text-red-800">We couldn’t send your message. Please try again or contact us by phone or email.</p>}
+          </form>
+        </section>
+
+        <section aria-labelledby="enquiry-contact-heading" className="min-w-0">
+          <h2 id="enquiry-contact-heading" className="mb-3 text-2xl font-bold tracking-tight">Contact details</h2>
+          <dl className="grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-2 md:grid-cols-1">
+            {details.map(({ icon, title, value, href }) => (
+              <div key={title} className={`min-w-0 rounded-2xl border border-[#eadcc7] bg-white p-3.5 sm:p-4 ${title === "Email" ? "min-[375px]:col-span-2 md:col-span-1" : ""}`}>
+                <dt className="flex items-center gap-2 text-sm font-bold">{createElement(icon, { size: 17, "aria-hidden": true, className: "shrink-0 text-[#954421]" })} {title}</dt>
+                <dd className="mt-1 whitespace-pre-line text-sm text-[#634735] [overflow-wrap:anywhere]">
+                  {href ? <a href={href} className="inline-flex min-h-11 items-center rounded-sm font-semibold text-[#73321b] underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2">{value}</a> : value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
-      {/* Main Content */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-3 gap-12">
-
-            {/* Contact Information */}
-            <div className="lg:col-span-1">
-              <h2 className="text-3xl font-bold text-black mb-8">Contact Information</h2>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <div
-                    key={index}
-                    className="group p-6 rounded-lg border-2 border-gray-100 hover:border-yellow-400 hover:shadow-lg transition-all duration-300"
-                  >
-                    <div className="flex items-start space-x-4">
-                      <div className="p-3 bg-yellow-200 rounded-lg group-hover:bg-black group-hover:text-yellow-400 transition-colors duration-300">
-                        <info.icon className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-black mb-2">{info.title}</h3>
-                        {info.link ? (
-                          <a
-                            href={info.link}
-                            className="text-gray-600 hover:text-yellow-600 transition-colors"
-                          >
-                            {info.content}
-                          </a>
-                        ) : (
-                          <p className="text-gray-600 whitespace-pre-line">{info.content}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <div className="bg-gray-50 p-8 rounded-xl">
-                <h2 className="text-3xl font-bold text-black mb-8">Send us a message</h2>
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Full Name */}
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-black mb-2">
-                        Full Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:outline-none transition-colors"
-                        placeholder="Enter your Name"
-                      />
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-black mb-2">
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:outline-none transition-colors"
-                        placeholder="Enter your Email"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Phone Number */}
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-black mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:outline-none transition-colors"
-                      placeholder="Enter your Phone Number"
-                    />
-                  </div>
-
-                  {/* Service */}
-                  <div>
-                    <label htmlFor="service" className="block text-sm font-medium text-black mb-2">
-                      Service
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      value={formData.service}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:outline-none transition-colors"
-                    >
-                      <option value="">Select Service</option>
-                      <option value="Franchise">Franchise</option>
-                      <option value="Job">Job</option>
-                      <option value="Others">Others</option>
-                    </select>
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-black mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      required
-                      rows={6}
-                      className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-yellow-400 focus:outline-none transition-colors resize-none"
-                      placeholder="Send your message"
-                    />
-                  </div>
-                  
-                  {isSubmitted && (
-                    <div className="mb-6 p-4 bg-yellow-100 border border-yellow-400 rounded-lg flex items-center space-x-3">
-                      <CheckCircle className="w-5 h-5 text-yellow-600" />
-                      <p className="text-yellow-800">Thank you! Your message has been sent successfully.</p>
-                    </div>
-                  )}
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-4 px-6 rounded-lg transition-all duration-300 hover:shadow-lg flex items-center justify-center space-x-2 group disabled:opacity-50"
-                  >
-                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    <span>{isLoading ? "Sending..." : "Send Message"}</span>
-                  </button>
-
-                </form>
-              </div>
-            </div>
-
+      <section id="visit" aria-labelledby="enquiry-visit-heading" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-8 sm:px-6 sm:pb-12 lg:scroll-mt-28 lg:px-8">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div className="min-w-0">
+            <h2 id="enquiry-visit-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Visit Merry Berry</h2>
+            <p className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-[#634735]"><MapPin size={17} aria-hidden="true" className="mt-0.5 shrink-0" /> {address}</p>
           </div>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Merry Berry " + address)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-semibold text-[#73321b] underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2">
+            Get directions <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
+        <iframe
+          title="Map of Merry Berry in Salem"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3713.9276771376644!2d78.1453082!3d11.676302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1bfe3701fed%3A0xd93817a4d6fa69a!2sMerry%20Berry!5e1!3m2!1sen!2sin!4v1754483765217!5m2!1sen!2sin"
+          className="h-64 w-full rounded-2xl border border-[#eadcc7] sm:h-80"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </section>
-
-      {/* Map Section */}
-      <section className="bg-gray-100 py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3713.9276771376644!2d78.1453082!3d11.676302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1bfe3701fed%3A0xd93817a4d6fa69a!2sMerry%20Berry!5e1!3m2!1sen!2sin!4v1754483765217!5m2!1sen!2sin"
-            width="100%"
-            height="450"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </section>
-    </div>
-  )
+    </main>
+  );
 }
-
-export default Contact
