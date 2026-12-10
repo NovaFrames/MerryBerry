@@ -76,11 +76,11 @@ export default function IceCreamSection() {
           </p>
 
           {/* Image Cards */}
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 justify-items-center">
+          <div className="mt-10 grid grid-cols-2 justify-items-center gap-4 sm:gap-8 md:grid-cols-4">
             {items.map((item, i) => (
               <div
                 key={i}
-                className={`w-44 sm:w-48 md:w-56 h-64 sm:h-72 md:h-80 rounded-xl overflow-hidden shadow-lg ${item.bg} 
+                className={`aspect-[11/16] w-full max-w-44 overflow-hidden rounded-xl shadow-lg sm:max-w-48 md:max-w-56 ${item.bg}
         ${i % 2 === 0
                     ? "-translate-y-4 sm:-translate-y-6 hover:-translate-y-8"
                     : "translate-y-4 sm:translate-y-6 hover:-translate-y-8"

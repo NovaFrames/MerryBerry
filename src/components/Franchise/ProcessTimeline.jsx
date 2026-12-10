@@ -1,64 +1,25 @@
-import React from "react";
-import { CheckCircle2, Clock, Store, FileSignature, MapPin, Users, Sparkles } from "lucide-react";
+const steps = [
+  { title: "Send an enquiry", description: "Tell us your city, preferred format and investment budget." },
+  { title: "Discuss your plans", description: "Talk through your goals, site requirements and the franchise agreement." },
+  { title: "Set up your outlet", description: "Get guidance on location approval, store layout and equipment." },
+  { title: "Train and open", description: "Prepare your team with training and get marketing support for launch." },
+];
 
 export default function ProcessTimeline() {
-  const steps = [
-    { title: "Submit Enquiry", icon: <CheckCircle2 className="w-5 h-5" />, desc: "Fill out our quick franchise enquiry form." },
-    { title: "Initial Discussion", icon: <Clock className="w-5 h-5" />, desc: "Our team connects to discuss your goals & investment." },
-    { title: "Location Approval", icon: <MapPin className="w-5 h-5" />, desc: "We help evaluate and finalize your store location." },
-    { title: "Franchise Agreement", icon: <FileSignature className="w-5 h-5" />, desc: "Sign the official franchise partnership agreement." },
-    { title: "Store Setup", icon: <Store className="w-5 h-5" />, desc: "Our experts assist in complete outlet setup and branding." },
-    { title: "Staff Training", icon: <Users className="w-5 h-5" />, desc: "Comprehensive training for your team by our professionals." },
-    { title: "Grand Opening", icon: <Sparkles className="w-5 h-5" />, desc: "Launch your outlet with our marketing & event support." },
-  ];
-
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-14">
-          Franchise Process <span className="text-amber-500">Timeline</span>
-        </h2>
-
-        {/* Timeline */}
-        <div className="relative flex flex-col md:flex-row md:justify-between md:items-start">
-          {/* Line connector (desktop) */}
-          <div className="hidden md:block absolute top-6 left-0 w-full h-[2px] bg-gradient-to-r from-amber-400 to-yellow-300 opacity-40" />
-
-          {steps.map((step, index) => (
-            <div
-              key={index}
-              className="relative flex flex-col items-center text-center md:w-[14%] group"
-            >
-              {/* Circle with icon */}
-              <div
-                className="relative z-10 w-14 h-14 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-yellow-400 text-white shadow-md group-hover:scale-110 transition-transform duration-300"
-              >
-                {step.icon}
-              </div>
-
-              {/* Step number */}
-              <div className="mt-3 text-sm font-semibold text-amber-600">
-                Step {index + 1}
-              </div>
-
-              {/* Title */}
-              <div className="mt-1 text-base font-bold text-gray-800">
-                {step.title}
-              </div>
-
-              {/* Description */}
-              {/* <div className="mt-1 text-sm text-gray-600 px-3 md:px-0">
-                {step.desc}
-              </div> */}
-
-              {/* Connector for mobile */}
-              {index < steps.length - 1 && (
-                <div className="md:hidden w-[2px] h-10 bg-amber-200 my-4"></div>
-              )}
+    <section aria-labelledby="process-heading" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-13 lg:px-8">
+      <h2 id="process-heading" className="text-3xl font-extrabold tracking-tight sm:text-4xl">From enquiry to opening</h2>
+      <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, index) => (
+          <li key={step.title} className="flex items-start gap-3 rounded-2xl border border-[#eadcc7] bg-white p-4">
+            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ffedc1] text-sm font-bold text-[#73321b]">{index + 1}</span>
+            <div>
+              <h3 className="font-bold">{step.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#634735]">{step.description}</p>
             </div>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

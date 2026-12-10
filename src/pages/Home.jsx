@@ -1,267 +1,164 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Pause, Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import FlavorSlider from '../components/FlavorSlider';
 import ParallaxOffers from '../components/ParallaxOffers';
 import OurStory from '../components/OurStory';
 import Gallery from '../components/Gallery';
 import Details from '../components/Details';
 import CraftedSection from '../components/CraftedSection';
-import h6 from '../assets/home/6.png';
-import h7 from '../assets/home/7.png';
-import h8 from '../assets/home/8.png';
-import h9 from '../assets/home/104.png';
-import h10 from '../assets/home/105.png';
-import h11 from '../assets/home/106.png';
-import h12 from '../assets/home/12.png';
-import h13 from '../assets/home/100.png';
-import h14 from '../assets/home/102.png';
-import h15 from '../assets/home/101.png';
+import fries from '../assets/home/7.png';
+import snack from '../assets/home/8.png';
+import chocolateShake from '../assets/home/104.png';
+import berryShake from '../assets/home/105.png';
+import greenShake from '../assets/home/106.png';
+import chicken from '../assets/home/12.png';
+import chocolateSundae from '../assets/home/100.png';
+import redSundae from '../assets/home/102.png';
+import berrySundae from '../assets/home/101.png';
 import SpecialOffers from '../components/SpecialOffers';
 import FranchiseSection from '../components/FranchiseSection';
 
-const flavors = [
-  {
-    name: 'Ube',
-    bgColor: '#FCE4EC', // Soft pink
-    imgs: [h13, h14, h15],
-    mobileImg: h7,
-  },
-  {
-    name: 'Banana',
-    bgColor: '#FFF9C4', // Warm pastel yellow
-    imgs: [h7, h12, h8],
-    mobileImg: h13,
-  },
-  {
-    name: 'Raspberry',
-    bgColor: '#E3F2FD', // Soft sky blue
-    imgs: [h9, h10, h11],
-    mobileImg: h9,
-  },
+const slides = [
+  { name: 'Ice Cream', color: '#fdebf1', accent: '#f5c7d8', ink: '#842447', images: [chocolateSundae, redSundae, berrySundae] },
+  { name: 'Chicken & Fries', color: '#fff1cf', accent: '#ffdb86', ink: '#824417', images: [fries, chicken, snack] },
+  { name: 'Milkshakes', color: '#e8f4fb', accent: '#c4e4f4', ink: '#245478', images: [chocolateShake, berryShake, greenShake] },
 ];
 
-
-const Home = () => {
+function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [circleColor, setCircleColor] = useState(null);
-  const [circlePos, setCirclePos] = useState({ x: 0, y: 0 });
-  const [animating, setAnimating] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-  const containerRef = useRef(null);
-  const desktopFlavorRefs = useRef({});
-  const mobileFlavorRefs = useRef({});
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const active = slides[activeIndex];
 
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth < 768;
-      if (mobile !== isMobile) {
-        setIsMobile(mobile);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [isMobile]);
+    if (isPaused || isHovered || hasFocus || reduceMotion) return;
 
-  const triggerExpansionAnimation = (index) => {
-    const containerRect = containerRef.current?.getBoundingClientRect();
-    const refs = isMobile ? mobileFlavorRefs : desktopFlavorRefs;
-    const button = refs.current[index];
-    const buttonRect = button?.getBoundingClientRect();
-
-    if (button && containerRect && buttonRect) {
-      const x = buttonRect.left + buttonRect.width / 2 - containerRect.left;
-      const y = buttonRect.top + buttonRect.height / 2 - containerRect.top;
-
-      setCircleColor(flavors[index].bgColor);
-      setCirclePos({ x, y });
-      setAnimating(true);
-
-      setTimeout(() => {
-        setActiveIndex(index);
-      }, 200);
-
-      setTimeout(() => {
-        setAnimating(false);
-      }, 600);
-    }
-  };
-
-  const handleFlavorChange = (index) => {
-    if (index === activeIndex) return;
-    triggerExpansionAnimation(index);
-  };
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const nextIndex = (activeIndex + 1) % flavors.length;
-      triggerExpansionAnimation(nextIndex);
+    const timer = window.setTimeout(() => {
+      setActiveIndex((index) => (index + 1) % slides.length);
     }, 5000);
-    return () => clearInterval(interval);
-  }, [activeIndex, isMobile]);
 
-  const active = flavors[activeIndex];
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isPaused, isHovered, hasFocus, reduceMotion]);
 
   return (
-    <div style={{ fontFamily: "Fredoka One" }}>
-      <div ref={containerRef} className="relative w-full h-screen overflow-hidden">
-        {/* Background Layer */}
-        <motion.div
-          key={active.bgColor}
-          className="absolute inset-0 z-0"
-          style={{ backgroundColor: active.bgColor }}
-        />
-
-        <div className="relative w-full h-full flex items-center pt-10 justify-center z-10">
-          {/* Expanding Circle Animation */}
-          <AnimatePresence>
-            {animating && (
-              <motion.div
-                key={'circle-' + circleColor + Date.now()}
-                initial={{ scale: 0, opacity: 1 }}
-                animate={{ scale: 20, opacity: 1 }}
-                exit={{ opacity: 1 }}
-                transition={{ duration: 1.2, ease: 'easeOut' }}
-                style={{
-                  backgroundColor: circleColor,
-                  position: 'absolute',
-                  top: circlePos.y,
-                  left: circlePos.x,
-                  width: 700,
-                  height: 700,
-                  borderRadius: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 5,
-                  pointerEvents: 'none',
-                }}
-              />
-            )}
-          </AnimatePresence>
-
-          {/* Heading */}
-          <div className="absolute top-20 w-full text-center text-black z-10 px-6">
-            <h1 className="text-4xl md:text-6xl lg:text-8xl font-extrabold tracking-tight leading-tight inline-block relative animate-float">
-              <span className="relative inline-block text-orange-500">
-                MERRY BERRY
-
-                {/* Wavy underline */}
-                {/* <svg
-                  className="absolute left-0 -bottom-2 w-full h-3"
-                  viewBox="0 0 100 10"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5"
-                    stroke="#fb923c"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    fill="transparent"
-                  />
-                </svg> */}
-              </span>
-            </h1>
-
-            <p className="text-sm md:text-lg lg:text-xl font-semibold mt-3 md:mt-5 uppercase tracking-wide text-gray-800">
-              A Magical Duo of <span className="text-orange-500">Ice Cream</span> &{" "}
-              <span className="text-orange-500">Chicken Fries</span>
-            </p>
-          </div>
-
-          {/* Main Images */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.name}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center justify-center absolute z-10 mt-32 md:mt-10"
+    <header
+      className="pb-7 pt-10 text-[#2d211b] motion-safe:transition-colors motion-safe:duration-500 sm:pb-9 sm:pt-12 lg:pb-11"
+      style={{ backgroundColor: active.color, '--hero-ink': active.ink }}
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 lg:px-8">
+        <div>
+          <h1 className="text-[clamp(2.65rem,7.9vw,4.65rem)] font-extrabold leading-[0.98] tracking-tight lg:text-[clamp(3.35rem,5.15vw,4.65rem)]">
+            Ice cream.
+            <span className="block text-[var(--hero-ink)] motion-safe:transition-colors">Fried chicken.</span>
+          </h1>
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-[#634735] sm:mt-6 sm:text-lg">
+            From loaded sundaes and thick shakes to crispy chicken and golden fries.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
+            <Link
+              to="/products"
+              className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--hero-ink)] px-5 py-3 font-semibold text-white motion-safe:transition-colors hover:bg-[#2d211b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)] sm:px-6"
             >
-              {isMobile ? (
-                // Mobile - single image
-                <motion.img
-                  key={`${active.name}-mobile`}
-                  src={active.mobileImg}
-                  alt={active.name}
-                  initial={{ scale: 0.9 }}
+              Explore the menu <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/about"
+              className="rounded-sm font-semibold text-[#634735] underline decoration-current underline-offset-4 hover:text-[var(--hero-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hero-ink)]"
+            >
+              Our story
+            </Link>
+          </div>
+        </div>
+        <section
+          aria-label="Featured food"
+          aria-roledescription="carousel"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+          }}
+          className="min-w-0"
+        >
+          <div
+            id="home-featured-food"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className="relative isolate aspect-[1.4] sm:aspect-[1.65] lg:aspect-[1.5]"
+          >
+            <AnimatePresence initial={false}>
+              <Motion.div
+                key={active.name}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={active.name}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.4 }}
+                className="pointer-events-none absolute inset-0"
+              >
+                <Motion.div
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scale: 0.6 }}
                   animate={{ scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                  className="w-[350px] h-auto pb-60"
+                  transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
+                  className="absolute inset-x-[13%] top-1/2 aspect-square -translate-y-1/2 rounded-full"
+                  style={{ background: `radial-gradient(circle, ${active.accent} 22%, transparent 70%)` }}
                 />
-              ) : (
-                // Desktop - multiple images
-                <div className="flex gap-8 lg:gap-16 items-center justify-center">
-                  {active.imgs.map((imgUrl, i) => (
-                    <motion.img
-                      key={`${active.name}-${i}`}
-                      src={imgUrl}
-                      alt={`${active.name} ${i + 1}`}
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.9, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="w-[200px] lg:w-[300px] h-auto"
+                <div className="absolute inset-x-[2%] inset-y-[8%] grid grid-cols-3 grid-rows-[minmax(0,1fr)] items-center">
+                  {active.images.map((src, index) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt=""
+                      className={`h-full min-h-0 w-[128%] max-w-none justify-self-center object-contain drop-shadow-[0_15px_12px_rgba(65,38,26,0.24)] ${index === 1 ? 'relative z-10 scale-115' : 'scale-95'}`}
                     />
                   ))}
                 </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Flavor Selectors - Desktop */}
-          <div className="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 space-y-4 z-10">
-            {flavors.map((flavor, index) => (
-              <button
-                key={`desktop-${index}`}
-                ref={(el) => (desktopFlavorRefs.current[index] = el)}
-                onClick={() => handleFlavorChange(index)}
-                className={`w-12 h-12 lg:w-14 lg:h-14 rounded-full border-2 flex items-center justify-center overflow-hidden shadow-md 
-                  ${activeIndex === index ? 'border-white scale-110' : 'border-transparent'} transition-transform duration-300`}
-                style={{ backgroundColor: flavor.bgColor }}
-                title={flavor.name}
-              >
-                <img
-                  src={flavor.imgs[0]}
-                  alt={flavor.name}
-                  className="w-8 h-8 lg:w-10 lg:h-10 object-contain"
-                />
-              </button>
-            ))}
+              </Motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Flavor Selectors - Mobile */}
-          <div className="md:hidden absolute bottom-50 left-1/2 -translate-x-1/2 flex space-x-4 z-10">
-            {flavors.map((flavor, index) => (
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 sm:mt-3">
+            {slides.map((slide, index) => (
               <button
-                key={`mobile-${index}`}
-                ref={(el) => (mobileFlavorRefs.current[index] = el)}
-                onClick={() => handleFlavorChange(index)}
-                className={`w-16 h-16 rounded-full border-2 flex items-center justify-center overflow-hidden shadow-md 
-                  ${activeIndex === index ? 'border-white scale-110' : 'border-transparent'} transition-transform duration-300`}
-                style={{ backgroundColor: flavor.bgColor }}
-                title={flavor.name}
+                key={slide.name}
+                type="button"
+                aria-controls="home-featured-food"
+                aria-pressed={activeIndex === index}
+                onFocus={() => setHasFocus(true)}
+                onClick={() => setActiveIndex(index)}
+                className="min-h-10 cursor-pointer rounded-full border border-black/10 bg-white/65 px-3 text-xs font-semibold motion-safe:transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)] aria-pressed:border-transparent aria-pressed:bg-[var(--hero-ink)] aria-pressed:text-white sm:px-4 sm:text-sm"
               >
-                <img
-                  src={flavor.imgs[1]}
-                  alt={flavor.name}
-                  className="w-10 h-10 object-contain"
-                />
+                {slide.name}
               </button>
             ))}
+            {!reduceMotion && (
+              <button
+                type="button"
+                aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                onFocus={() => setHasFocus(false)}
+                onClick={() => setIsPaused((paused) => !paused)}
+                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border border-black/10 bg-white/65 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-ink)]"
+              >
+                {isPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+              </button>
+            )}
           </div>
-        </div>
-
-        {/* Decorative Bubbles */}
-        <div className="absolute bottom-0 w-full h-[15vh] md:h-30 bg-white rounded-t-[50%] z-20 flex items-center justify-center px-4">
-          <p
-            className="text-xl md:text-4xl lg:text-5xl font-bold text-center text-black"
-          >
-            Your Flavour is Waiting!
-          </p>
-        </div>
+        </section>
       </div>
+    </header>
+  );
+}
 
-      {/* Sections below */}
+export default function Home() {
+  return (
+    <main>
+      <HomeHero />
+
       <SpecialOffers />
       <ParallaxOffers />
       <OurStory />
@@ -270,8 +167,6 @@ const Home = () => {
       <Details />
       <CraftedSection />
       <Gallery />
-    </div>
+    </main>
   );
-};
-
-export default Home;
+}

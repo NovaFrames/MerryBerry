@@ -1,143 +1,247 @@
-import React, { useEffect, useState } from "react";
-import {
-  ChefHat,
-  IceCream,
-  Heart
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, BriefcaseBusiness, MapPin, Search } from "lucide-react";
 import CareerFormModal from "../components/CareerFormModal";
+import ImageWithFallback from "../components/ImageWithFallback";
 import { getCareers } from "../utils/service";
+import mascot from "../assets/career/image.png";
+import sundaeMaker from "../assets/career/sundae-maker.jpg";
+import milkshakeMaker from "../assets/career/milkshake-maker.jpg";
 
-const Career = () => {
-  const [showForm, setShowForm] = useState(false);
-  const [jobTitle, setJobTitle] = useState("");
-  const [careers, setCareers] = useState([]);
+const formatSalary = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+});
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const data = await getCareers();
-      setCareers(data);
-    };
-    fetchData();
-  }, []);
+const cardBackgrounds = ["bg-[#f8e6ee]", "bg-[#fff0c7]", "bg-[#e8f3fb]"];
 
-  const openForm = (title) => {
-    setJobTitle(title);
-    setShowForm(true);
-  };
+const rolePhotos = [
+  {
+    title: /\bsundae\b/i,
+    productImage: "1755768993140_c3.png",
+    src: sundaeMaker,
+    alt: "A dessert shop worker scooping ice cream into a sundae glass",
+  },
+  {
+    title: /\bmilk[ -]?shake\b/i,
+    productImage: "1755760769863_c1.png",
+    src: milkshakeMaker,
+    alt: "A shop worker pouring a strawberry milkshake from a blender into a glass",
+  },
+];
+
+function JobCard({ job, background, onApply }) {
+  const isSample = job.title?.trim().toLowerCase() === "sample";
+  const listingImage = !isSample && typeof job.image === "string" ? job.image : null;
+  const rolePhoto = rolePhotos.find(({ title, productImage }) =>
+    title.test(job.title) && (!listingImage || listingImage.includes(productImage)),
+  );
+  const salaryOptions = Array.isArray(job.salary)
+    ? job.salary.filter((option) => option?.amount || option?.type)
+    : [];
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden bg-black/50 text-white">
-        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        <div className="absolute inset-0 opacity-10">
-          <div className="grid grid-cols-4 gap-4 h-full">
-            <img
-              src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=400&q=80"
-              alt=""
-              className="w-full h-full object-cover"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=400&q=80"
-              alt=""
-              className="w-full h-full object-cover"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80"
-              alt=""
-              className="w-full h-full object-cover"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=400&q=80"
-              alt=""
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 py-40 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-pulse">
-            Join Our <span className="text-yellow-300">Delicious Team</span>
-          </h1>
-          <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed">
-            Start a sweet career journey with us — where every day is filled
-            with flavor and fun.
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#eadcc7] bg-white">
+      <div className={`grid h-44 place-items-center overflow-hidden ${background}`}>
+        {rolePhoto ? (
+          <img src={rolePhoto.src} alt={rolePhoto.alt} className="h-44 w-full object-cover" loading="lazy" />
+        ) : listingImage ? (
+          <ImageWithFallback
+            src={listingImage}
+            alt=""
+            className="h-38 w-full px-4 object-contain"
+            loading="lazy"
+          />
+        ) : (
+          <span className="grid size-16 place-items-center rounded-2xl bg-white/60 text-[#7c513c]">
+            <BriefcaseBusiness size={30} aria-hidden="true" />
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="break-words text-xl font-bold leading-tight sm:text-2xl">{job.title}</h3>
+        {job.location && (
+          <p className="mt-2 flex items-start gap-1.5 text-sm font-medium text-[#755342]">
+            <MapPin size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+            {job.location}
           </p>
-          <div className="mt-8 flex justify-center space-x-4">
-            {[ChefHat, IceCream, Heart].map((Icon, i) => (
-              <div
-                key={i}
-                className="bg-white bg-opacity-20 backdrop-blur-sm rounded-full p-3 animate-bounce"
-                style={{ animationDelay: `${i * 0.2}s` }}
-              >
-                <Icon className="w-8 h-8" />
-              </div>
-            ))}
-          </div>
+        )}
+        {job.description && (
+          <p className="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-stone-700 sm:text-base">{job.description}</p>
+        )}
+        <div className="mt-auto pt-5">
+          {salaryOptions.length > 0 && (
+            <ul className="mb-4 space-y-1.5 text-sm">
+              {salaryOptions.map(({ type, amount }, index) => (
+                <li key={index} className="flex flex-wrap items-baseline justify-between gap-x-2 rounded-xl bg-[#fff8eb] px-3 py-2">
+                  {type && <span className="font-medium text-[#694937]">{type}</span>}
+                  {amount && (
+                    <span className="font-semibold">
+                      {Number.isFinite(Number(amount)) ? formatSalary.format(Number(amount)) : amount}
+                      <span className="font-normal text-stone-600"> / month</span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          <button
+            type="button"
+            aria-label={`Apply for ${job.title}`}
+            aria-haspopup="dialog"
+            onClick={onApply}
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-full border border-[#e5c79d] px-4 py-2 font-semibold transition-colors hover:border-amber-400 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9d4f21]"
+          >
+            Apply now <ArrowUpRight size={18} aria-hidden="true" />
+          </button>
         </div>
       </div>
+    </article>
+  );
+}
 
+export default function Career() {
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState("");
+  const [location, setLocation] = useState("");
 
-      {/* Dynamic Job Sections */}
-      {careers.map((job, index) => (
-        <section
-          key={index}
-          className={`py-24 ${index % 2 === 0 ? "bg-fuchsia-100" : "bg-[#fff9f0]"}`}
-        >
-          <div className="container mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-10 items-center">
+  useEffect(() => {
+    let active = true;
+    getCareers().then(
+      (data) => {
+        if (active) {
+          setJobs(data.filter((job) => job.active !== false));
+          setStatus("ready");
+        }
+      },
+      () => {
+        if (active) setStatus("error");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
 
-              {/* Image (alternate with order classes) */}
-              <div className={`${index % 2 === 0 ? "order-2 md:order-2" : "order-1 md:order-1"}`}>
-                <img
-                  src={job.image}
-                  alt={job.title}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
+  const locations = [...new Set(jobs.map((job) => job.location).filter(Boolean))]
+    .sort((first, second) => first.localeCompare(second));
+  const searchTerm = query.trim().toLowerCase();
+  const visibleJobs = jobs.filter((job) => {
+    const matchesSearch = [job.title, job.description, job.location].some(
+      (value) => value?.toLowerCase().includes(searchTerm),
+    );
+    return matchesSearch && (!location || job.location === location);
+  });
 
-              {/* Text Content */}
-              <div className={`${index % 2 === 0 ? "order-1 md:order-1 md:ml-20" : "order-2 md:order-2 md:mr-20"}`}>
-                <h2 className="text-4xl font-bold text-yellow-600 mb-4">
-                  {job.title}
-                </h2>
-                <p className="text-lg text-gray-700 mb-4">{job.description}</p>
+  function clearFilters() {
+    setQuery("");
+    setLocation("");
+  }
 
-                <p className="text-md text-gray-600 mb-2">
-                  <strong>Location:</strong> {job.location}
+  return (
+    <main className="min-h-screen bg-[#fff9ef] pb-14 pt-10 text-[#2d211b] sm:pb-20 sm:pt-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="relative isolate grid overflow-hidden rounded-[2rem] bg-[#ffedc1] md:grid-cols-[1.12fr_0.88fr] md:items-center">
+          <div className="relative z-10 px-6 pt-7 sm:px-10 sm:pt-9 md:py-10 lg:px-14">
+            <h1 className="max-w-xl text-[clamp(2.45rem,6.7vw,4.65rem)] font-extrabold leading-[0.97] tracking-tight">
+              Work at <span className="block text-[#9a421f]">Merry Berry.</span>
+            </h1>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#614632] sm:text-lg">
+              Help us make sundaes, blend milkshakes and serve the food our customers come back for.
+            </p>
+            <a
+              href="#open-roles"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#73321b] px-5 py-2.5 font-semibold text-white transition-colors hover:bg-[#542515] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#73321b]"
+            >
+              View open roles <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          </div>
+          <div aria-hidden="true" className="relative mx-auto h-39 w-full max-w-lg sm:h-48 md:h-70 lg:h-76">
+            <div className="absolute -bottom-27 left-1/2 size-64 -translate-x-1/2 rounded-full bg-[#ffdb8b] md:-bottom-32 md:size-90" />
+            <img src={mascot} alt="" className="absolute bottom-0 left-1/2 h-[108%] w-full -translate-x-1/2 object-contain object-bottom drop-shadow-[0_8px_8px_rgba(112,66,31,0.15)] md:h-[96%]" />
+          </div>
+        </header>
+
+        <section id="open-roles" aria-labelledby="open-roles-heading" className="mt-9 scroll-mt-28 sm:mt-12">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="open-roles-heading" className="text-3xl font-extrabold tracking-tight sm:text-4xl">Open roles</h2>
+              {status === "ready" && jobs.length > 0 && (
+                <p role="status" className="mt-1 text-sm text-[#684b3a]">
+                  {visibleJobs.length} {visibleJobs.length === 1 ? "opening" : "openings"}
                 </p>
-
-                <ul className="text-gray-700 space-y-2 mb-6">
-                  {job.salary.map((s, i) => (
-                    <li key={i}>
-                      {s.type}: <strong>₹{s.amount} /month</strong>
-                    </li>
-                  ))}
-                </ul>
-
-                
-                  <button
-                    onClick={() => openForm(job.title)}
-                    className="bg-yellow-500 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition"
-                  >
-                    Apply Now
-                  </button>
-              </div>
+              )}
             </div>
+            {jobs.length > 0 && (
+              <div className="flex w-full flex-wrap gap-2.5 sm:w-auto">
+                <div className="relative min-w-40 flex-1 sm:flex-none">
+                  <Search size={17} aria-hidden="true" className="pointer-events-none absolute left-3 top-3.5 text-stone-500" />
+                  <input
+                    type="search"
+                    aria-label="Search openings"
+                    placeholder="Search roles"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    className="min-h-11 w-full rounded-xl border border-[#e5d5bf] bg-white py-2 pl-9 pr-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f]"
+                  />
+                </div>
+                {locations.length > 1 && (
+                  <select
+                    aria-label="Filter by location"
+                    value={location}
+                    onChange={(event) => setLocation(event.target.value)}
+                    className="min-h-11 min-w-36 flex-1 cursor-pointer rounded-xl border border-[#e5d5bf] bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9a421f] sm:flex-none"
+                  >
+                    <option value="">All locations</option>
+                    {locations.map((place) => <option key={place}>{place}</option>)}
+                  </select>
+                )}
+              </div>
+            )}
+          </div>
+
+          {status === "loading" && <p role="status" className="py-8 text-stone-600">Loading openings…</p>}
+          {status === "error" && (
+            <div role="status" className="rounded-2xl border border-[#eadcc7] bg-white p-5">
+              <p>We couldn’t load the openings.</p>
+              <button type="button" onClick={() => {
+                setStatus("loading");
+                setAttempt((value) => value + 1);
+              }} className="mt-2 cursor-pointer font-semibold text-[#8c3c1d] underline underline-offset-4">
+                Try again
+              </button>
+            </div>
+          )}
+          {status === "ready" && visibleJobs.length === 0 && (
+            <div className="rounded-2xl border border-[#eadcc7] bg-white p-5">
+              <p>{jobs.length ? "No openings match your filters." : "There are no open roles right now."}</p>
+              {jobs.length > 0 && (
+                <button type="button" onClick={clearFilters} className="mt-2 cursor-pointer font-semibold text-[#8c3c1d] underline underline-offset-4">
+                  Clear filters
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {visibleJobs.map((job) => (
+              <JobCard
+                key={job.id}
+                job={job}
+                background={cardBackgrounds[jobs.indexOf(job) % cardBackgrounds.length]}
+                onApply={() => setSelectedJob(job)}
+              />
+            ))}
           </div>
         </section>
-      ))}
-
-
-
-
-      {/* Popup Modal */}
-      <CareerFormModal
-        show={showForm}
-        onClose={() => setShowForm(false)}
-        jobTitle={jobTitle}
-      />
-    </div>
+      </div>
+      {selectedJob && (
+        <CareerFormModal jobTitle={selectedJob.title} onClose={() => setSelectedJob(null)} />
+      )}
+    </main>
   );
-};
-
-export default Career;
+}

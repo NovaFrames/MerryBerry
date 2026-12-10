@@ -1,232 +1,161 @@
-import React, { useState, useEffect } from "react";
-import one from '../assets/Icecreams/1.png'
-import two from '../assets/Icecreams/2.png'
-import three from '../assets/Icecreams/3.png'
+import { useEffect, useState } from "react";
+import { motion as Motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import chicken from "../assets/Icecreams/1.png";
+import sundae from "../assets/Icecreams/2.png";
+import raspberry from "../assets/Icecreams/3.png";
 
-const flavors = [
-    {
-      name: "MANGO CHAMOY",
-      headline: "FULL MOON PARTY",
-      subtext: "It's a party for your taste buds!",
-      description: "Tangy mango with lime, honey, and chamoy.",
-      backgroundColor: "#FFE9B6", // Light Amber
-      textColor: "#8B4513",       // Warm Brown
-      keyword: "If Thailand's full moon party was a flavor",
-      theme: "PARTY",
-      mainImage: one,
-    },
-    {
-        name: "UBE DREAM",
-        headline: "DREAM NIGHT",
-      subtext: "Sweet, smooth ube cream to end your day perfectly.",
-      description: "Creamy, nutty purple yam with sweet coconut for a dreamy flavor.",
-      backgroundColor: "#F7F0FF", // Soft Lavender
-      textColor: "#6A1B9A",       // Rich Purple
-      keyword: "A dreamy purple delight",
-      theme: "DREAM",
-      mainImage: two,
-    },
-    {
-        name: "RASPBERRY",
-        headline: "BERRY BLAST",
-        subtext: "Bursting with raspberry joy – fruity and fun!",
-        description: "Raspberry punch with bold berry flavor and smooth creamy texture.",
-        backgroundColor: "#FFDDEB", // Soft Pink
-        textColor: "#B71C5E",       // Deep Raspberry
-        keyword: "Bold. Bright. Berrylicious.",
-        theme: "BERRY",
-        mainImage: three,
-    },
-  ];
-  
+const highlights = [
+  {
+    name: "Fried Chicken",
+    description: "Golden, crispy chicken served in a Merry Berry bucket.",
+    background: "#fff1cd",
+    accent: "#ffdc87",
+    ink: "#783815",
+    image: chicken,
+  },
+  {
+    name: "Chocolate Sundae",
+    description: "A scoop of chocolate ice cream topped with a cherry and a wafer roll.",
+    background: "#f6effc",
+    accent: "#e8d4f7",
+    ink: "#5c257e",
+    image: sundae,
+  },
+  {
+    name: "Raspberry Shake",
+    description: "A creamy raspberry shake finished with a swirl of berry sauce.",
+    background: "#ffedf2",
+    accent: "#fbcddc",
+    ink: "#91304f",
+    image: raspberry,
+  },
+];
+
+function PreviewButton({ item, direction, onClick }) {
+  const Arrow = direction === "Previous" ? ChevronLeft : ChevronRight;
+
+  return (
+    <button
+      type="button"
+      aria-label={`${direction} item, ${item.name}`}
+      onClick={onClick}
+      className="group grid size-11 cursor-pointer place-items-center self-center justify-self-center rounded-full border border-black/10 bg-white/65 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 md:h-auto md:w-full md:max-w-44 md:gap-1 md:rounded-3xl md:px-3 md:py-4"
+    >
+      <img
+        src={item.image}
+        alt=""
+        loading="lazy"
+        className="hidden size-28 object-contain motion-safe:transition-transform motion-safe:group-hover:scale-105 md:block"
+      />
+      <span className="flex items-center justify-center gap-1.5 md:text-center md:text-sm md:font-semibold">
+        {direction === "Previous" && <Arrow aria-hidden="true" className="size-5 shrink-0 md:size-4" />}
+        <span className="hidden md:inline">{item.name}</span>
+        {direction === "Next" && <Arrow aria-hidden="true" className="size-5 shrink-0 md:size-4" />}
+      </span>
+    </button>
+  );
+}
 
 export default function FlavorSlider() {
-    const [index, setIndex] = useState(0);
-    const [transitioning, setTransitioning] = useState(false);
-    const [hoverSide, setHoverSide] = useState(null);
-    const [autoRotate, setAutoRotate] = useState(true);
+  const [index, setIndex] = useState(0);
+  const [autoRotate, setAutoRotate] = useState(true);
+  const reduceMotion = useReducedMotion();
 
-    const current = flavors[index];
-    const nextIndex = (index + 1) % flavors.length;
-    const prevIndex = (index - 1 + flavors.length) % flavors.length;
+  const current = highlights[index];
+  const previous = (index + highlights.length - 1) % highlights.length;
+  const next = (index + 1) % highlights.length;
 
-    useEffect(() => {
-        if (!autoRotate) return;
-        const interval = setInterval(() => {
-            changeSlide(nextIndex);
-        }, 5000);
-        return () => clearInterval(interval);
-    }, [index, autoRotate]);
+  useEffect(() => {
+    if (!autoRotate || reduceMotion) return;
 
-    const changeSlide = (newIndex) => {
-        if (transitioning) return;
-        setTransitioning(true);
-        setTimeout(() => {
-            setIndex(newIndex);
-            setTransitioning(false);
-        }, 500);
-    };
+    const timer = window.setTimeout(() => setIndex(next), 5000);
+    return () => window.clearTimeout(timer);
+  }, [autoRotate, next, reduceMotion]);
 
-    const handleClick = (newIndex, event) => {
-        setAutoRotate(false);
-        const button = event.currentTarget;
-        const ripple = document.createElement('span');
-        ripple.className = 'ripple-effect';
-        button.appendChild(ripple);
+  function selectItem(itemIndex) {
+    setAutoRotate(false);
+    setIndex(itemIndex);
+  }
 
-        const rect = button.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        ripple.style.width = ripple.style.height = `${size}px`;
-        ripple.style.left = `${event.clientX - rect.left - size/2}px`;
-        ripple.style.top = `${event.clientY - rect.top - size/2}px`;
+  return (
+    <section
+      aria-labelledby="menu-highlights-heading"
+      aria-roledescription="carousel"
+      className="bg-[#fff9ef] px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
+    >
+      <div
+        className="mx-auto max-w-[90rem] rounded-[1.75rem] px-3 py-4 text-center motion-safe:transition-colors motion-safe:duration-500 sm:rounded-[2rem] sm:px-6 sm:py-5"
+        style={{ backgroundColor: current.background, color: current.ink }}
+      >
+        <h2 id="menu-highlights-heading" className="text-sm font-semibold">On the menu</h2>
 
-        setTimeout(() => ripple.remove(), 600);
-        setTimeout(() => changeSlide(newIndex), 100);
-    };
+        <div className="mx-auto mt-1 grid max-w-3xl grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] gap-x-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)_minmax(0,1fr)] md:gap-x-4">
+          <PreviewButton item={highlights[previous]} direction="Previous" onClick={() => selectItem(previous)} />
 
-    return (
-        <div className="relative overflow-hidden w-full h-screen flex flex-col">
-            {/* Static Background */}
-            <div
-                className="absolute inset-0 z-0 transition-colors duration-500"
-                style={{ background: `${current.backgroundColor}` }}
-            />
-
-            {/* Click zones */}
-            <div
-                className="absolute left-0 top-0 w-1/2 h-full z-30 cursor-pointer"
-                onMouseEnter={() => setHoverSide('left')}
-                onMouseLeave={() => setHoverSide(null)}
-                onClick={(e) => handleClick(prevIndex, e)}
-            />
-            <div
-                className="absolute right-0 top-0 w-1/2 h-full z-30 cursor-pointer"
-                onMouseEnter={() => setHoverSide('right')}
-                onMouseLeave={() => setHoverSide(null)}
-                onClick={(e) => handleClick(nextIndex, e)}
-            />
-
-            {/* Hover indicators */}
-            {hoverSide === 'left' && (
-                <div className="absolute left-0 top-0 w-1/2 h-full z-20 bg-black/5 duration-300" />
-            )}
-            {hoverSide === 'right' && (
-                <div className="absolute right-0 top-0 w-1/2 h-full z-20 bg-black/5 duration-300" />
-            )}
-
-            {/* Transition wave */}
-            {transitioning && (
-                <div
-                    className="absolute bottom-0 left-0 w-full z-10 animate-slideUp overflow-hidden"
-                    style={{ height: "100%", background: `${flavors[nextIndex].backgroundColor}` }}
-                >
-                    <svg
-                        className="absolute top-0 left-0 w-full h-[80px]"
-                        viewBox="0 0 1440 80"
-                        preserveAspectRatio="none"
-                    >
-                        <path
-                            fill={flavors[index].backgroundColor}
-                            d="M0,40 C120,0 240,80 360,40 C480,0 600,80 720,40 C840,0 960,80 1080,40 C1200,0 1320,80 1440,40 L1440,0 L0,0Z"
-                        />
-                    </svg>
-                </div>
-            )}
-
-            {/* Main content */}
-            <div
-                className="relative z-20 flex-1 flex flex-col justify-center py-6 sm:py-8 text-center"
-                style={{ color: current.textColor }}
+          <div className="min-w-0" aria-live={autoRotate && !reduceMotion ? "off" : "polite"}>
+            <Motion.div
+              key={current.name}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={current.name}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : 0.3 }}
             >
-                <div className="mt-4 sm:mt-6">
-                    {/* Headings */}
-                    <div className={`transition-all duration-300 ${transitioning ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"}`}>
-                        <h2 className="text-lg sm:text-xl font-bold">{current.name}</h2>
-                        <p className="uppercase font-bold mt-1 text-xs sm:text-sm max-w-xl mx-auto">{current.keyword}</p>
-                        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mt-1">{current.headline}</h1>
-                    </div>
+              <h3 className="grid min-h-[2.5em] place-items-center text-[clamp(1.8rem,5vw,3rem)] font-extrabold leading-tight tracking-tight sm:min-h-[1.25em]">
+                {current.name}
+              </h3>
+              <div className="relative isolate mx-auto flex aspect-square w-full max-w-[19rem] items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-[10%] -z-10 rounded-full"
+                  style={{ backgroundColor: current.accent }}
+                />
+                <img
+                  src={current.image}
+                  alt=""
+                  loading="lazy"
+                  className="size-full object-contain drop-shadow-[0_12px_10px_rgba(45,33,27,0.18)]"
+                />
+              </div>
+              <p className="mx-auto min-h-[4.25rem] max-w-sm text-sm leading-5 sm:min-h-12 sm:text-base sm:leading-6">
+                {current.description}
+              </p>
+            </Motion.div>
+          </div>
 
-                    {/* Images */}
-                    <div className="relative flex justify-center items-center my-4 sm:my-6 gap-5">
-                        {/* Previous */}
-                        <div
-                            className={`absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 z-30 cursor-pointer transition-all duration-300 ${hoverSide === 'left' ? 'scale-110' : 'scale-100'}`}
-                            onMouseEnter={() => setHoverSide('left')}
-                            onMouseLeave={() => setHoverSide(null)}
-                            onClick={(e) => handleClick(prevIndex, e)}
-                        >
-                            <img src={flavors[prevIndex].mainImage} alt="Previous flavor" className="w-28 md:w-40 transition-transform duration-300 hover:scale-105" />
-                            <p className="uppercase font-bold mt-1 text-xs sm:text-sm">{flavors[prevIndex].name}</p>
-                        </div>
-
-                        {/* Main Image */}
-                        <div className={`relative z-20 transition-all duration-500 ${transitioning ? "opacity-0 -translate-y-10 scale-95" : "opacity-100 translate-y-0 scale-100"}`}>
-                            <img src={current.mainImage} alt={current.name} className="max-w-[20rem] md:max-w-[25rem] max-h-[60vh] mx-auto object-contain hover:rotate-1 transition-transform duration-500" />
-                        </div>
-
-                        {/* Next */}
-                        <div
-                            className={`absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 z-30 cursor-pointer transition-all duration-300 ${hoverSide === 'right' ? 'scale-110' : 'scale-100'}`}
-                            onMouseEnter={() => setHoverSide('right')}
-                            onMouseLeave={() => setHoverSide(null)}
-                            onClick={(e) => handleClick(nextIndex, e)}
-                        >
-                            <img src={flavors[nextIndex].mainImage} alt="Next flavor" className="w-28 md:w-40 transition-transform duration-300 hover:scale-105" />
-                            <p className="uppercase font-bold mt-1 text-xs sm:text-sm">{flavors[nextIndex].name}</p>
-                        </div>
-                    </div>
-
-                    {/* Description */}
-                    <div className={`transition-all duration-300 ${transitioning ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"}`}>
-                        <h2 className="text-4xl sm:text-4xl md:text-5xl font-extrabold mt-2">{current.theme}</h2>
-                        <p className="text-sm sm:text-sm font-medium max-w-md mx-auto mt-1">{current.description}</p>
-                        <p className="text-sm sm:text-sm font-medium max-w-md mx-auto mt-2">{current.subtext}</p>
-                    </div>
-
-                    {/* Navigation dots */}
-                    <div className="flex justify-center mt-6 space-x-2">
-                        {flavors.map((_, i) => (
-                            <button
-                                key={i}
-                                onClick={() => { setAutoRotate(false); changeSlide(i); }}
-                                className={`w-3 h-3 rounded-full transition-all duration-300 ${i === index ? 'scale-125' : 'scale-100'}`}
-                                style={{
-                                    backgroundColor: i === index ? current.textColor : `${current.textColor}80`,
-                                    transform: i === index ? 'scale(1.5)' : 'scale(1)'
-                                }}
-                                aria-label={`Go to slide ${i + 1}`}
-                            />
-                        ))}
-                    </div>
-                </div>
-            </div>
-
-            {/* Styles */}
-            <style>
-                {`
-                    @keyframes slideUp {
-                        0% { transform: translateY(100%); }
-                        100% { transform: translateY(0%); }
-                    }
-                    .animate-slideUp {
-                        animation: slideUp 0.5s ease-in-out forwards;
-                    }
-                    .ripple-effect {
-                        position: absolute;
-                        border-radius: 50%;
-                        background-color: rgba(255, 255, 255, 0.4);
-                        transform: scale(0);
-                        animation: ripple 0.6s linear;
-                        pointer-events: none;
-                    }
-                    @keyframes ripple {
-                        to {
-                            transform: scale(4);
-                            opacity: 0;
-                        }
-                    }
-                `}
-            </style>
+          <PreviewButton item={highlights[next]} direction="Next" onClick={() => selectItem(next)} />
         </div>
-    );
+
+        <div role="group" aria-label="Select a menu highlight" className="relative mx-auto mt-1 flex w-fit items-center rounded-full border border-black/10 bg-white/65 px-1">
+          {highlights.map((item, itemIndex) => (
+            <button
+              key={item.name}
+              type="button"
+              aria-label={item.name}
+              aria-pressed={index === itemIndex}
+              onClick={() => selectItem(itemIndex)}
+              className="group grid size-10 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1"
+            >
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-current opacity-40 transition-all group-hover:opacity-75 group-aria-pressed:w-5 group-aria-pressed:opacity-100"
+              />
+            </button>
+          ))}
+          {!reduceMotion && (
+            <button
+              type="button"
+              aria-label={autoRotate ? "Pause menu highlights" : "Play menu highlights"}
+              onClick={() => setAutoRotate((playing) => !playing)}
+              className="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1"
+            >
+              {autoRotate ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
 }

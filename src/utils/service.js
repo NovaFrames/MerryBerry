@@ -1,9 +1,9 @@
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, getDocsFromServer } from "firebase/firestore";
 import { db } from "./firebaseConfig";
 
 export const getProducts = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "products"));
+    const querySnapshot = await getDocsFromServer(collection(db, "products"));
     const products = querySnapshot.docs.map((doc) => ({
       id: doc.id,
       ...doc.data(),
@@ -82,6 +82,6 @@ export const getCareers = async () => {
     return careers;
   } catch (error) {
     console.error("Error fetching careers:", error);
-    return [];
+    throw error;
   }
 };

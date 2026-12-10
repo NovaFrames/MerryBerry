@@ -9,6 +9,7 @@ import {
 } from "firebase/firestore";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { db, storage } from "../../utils/firebaseConfig";
+import { invalidateCatalog } from "../../utils/productCatalog";
 import {
   Plus,
   Eye,
@@ -158,6 +159,7 @@ const Products = () => {
         alert("Product added!");
       }
 
+      invalidateCatalog();
       setFormData({ name: "", description: "", category: "", image: null, active: true });
       setEditingId(null);
       setModalOpen(false);
@@ -173,6 +175,7 @@ const Products = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this product?")) {
       await deleteDoc(doc(db, "products", id));
+      invalidateCatalog();
       fetchProducts();
     }
   };
@@ -201,6 +204,7 @@ const Products = () => {
         active: !currentStatus,
         updatedAt: new Date(),
       });
+      invalidateCatalog();
       fetchProducts();
     } catch (error) {
       console.error("Error toggling status:", error);

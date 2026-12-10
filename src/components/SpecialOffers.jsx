@@ -2,6 +2,7 @@ import { Calendar, User, Clock, ChevronRight, Star } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { getOffers } from "../utils/service";
+import ImageWithFallback from "./ImageWithFallback";
 
 
 
@@ -79,7 +80,7 @@ export default function SpecialOffers() {
                   </div>
                 )}
                 <div className="relative overflow-hidden">
-                  <img
+                  <ImageWithFallback
                     src={offer.img}
                     alt={offer.title}
                     className={`w-full h-64 object-cover transition-transform duration-500 ${

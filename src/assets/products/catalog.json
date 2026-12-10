@@ -1,0 +1,191 @@
+[
+  {
+    "id": "0RkfC3Fh9cqdqLeAPHVu",
+    "name": "Berrylicious Dream",
+    "description": "Creamy vanilla ice cream layered with fresh strawberries, blueberries, and raspberry coulis, garnished with crunchy granola and mint leaves.",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775233341_4.Choco%20Sundae.jpg"
+  },
+  {
+    "id": "1l8SNw7AiqoXSW3hxlaU",
+    "name": "Cookie Monster Sundae",
+    "description": "Cookies & cream ice cream topped with chunks of Oreos, chocolate chip cookies, fudge sauce, and mini marshmallows.",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775371180_15.Lotus%20Strawberry.jpg"
+  },
+  {
+    "id": "3554Bs3tWfJtgy8P0SdO",
+    "name": "Fried Chickens",
+    "description": "sample",
+    "category": "fried-chicken",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755687418655_%2048%207pcs.%20lolipop.jpg"
+  },
+  {
+    "id": "3K8Jx5PLflaonhtSUpKd",
+    "name": "Blue Lagoon Mojito",
+    "description": "A cool fusion of mint, lime, soda, and blue curacao syrup, giving it a vibrant ocean-blue glow.",
+    "category": "mojito",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775860295_69%20mint%20mojito.jpg"
+  },
+  {
+    "id": "6bgHWgL8tB60ktlCkBoF",
+    "name": "Rainbow Candy Shake",
+    "description": "A colorful mix of vanilla ice cream and candy sprinkles, topped with whipped cream, marshmallows, and a burst of rainbow sprinkles.",
+    "category": "milk-shake",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755776120378_59.Strawberry.jpg"
+  },
+  {
+    "id": "8tZfnENbokQp35BA6LJy",
+    "name": "Fiery Inferno Wings",
+    "description": "Spicy fried chicken wings tossed in a blazing hot chili glaze, served with a cooling ranch dip for the brave ones.",
+    "category": "fried-chicken",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775605368_47%20chicken%20popcon.jpg"
+  },
+  {
+    "id": "9djA79rkVkzlmAOKJ1bH",
+    "name": "Tropical Paradise Sundae",
+    "description": "Coconut and mango ice cream scoops paired with pineapple chunks, passion fruit syrup, and a sprinkle of toasted coconut flakes.",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775339068_8.Oreo%20Choco%20Sundae.jpg"
+  },
+  {
+    "id": "BFFa7qlk14hhbMpbYxjY",
+    "name": "Buttermilk Bliss",
+    "description": "Tender chicken soaked in buttermilk overnight, fried to crispy perfection, and bursting with a rich, savory flavor.",
+    "category": "fried-chicken",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775638603_46.8%20pc%20Family%20Bucket.jpg"
+  },
+  {
+    "id": "D7MjCWP5H7QzbxiNGSnT",
+    "name": "Caramel Swirl Delight",
+    "description": "Velvety vanilla ice cream blended with buttery caramel sauce and topped with whipped cream and caramel drizzle.",
+    "category": "milk-shake",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755776016968_58.Vanilla.jpg"
+  },
+  {
+    "id": "DW5HvY04M4rMiQiCnlgd",
+    "name": "Peanut Butter Explosion",
+    "description": "Peanut butter ice cream swirled with caramel, topped with Reese’s pieces, crushed peanuts, and a drizzle of chocolate sauce.",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775439391_19.Lychee%20Elite.jpg"
+  },
+  {
+    "id": "E3QYfV7BAFKI3tsgFJ9X",
+    "name": "Honey Glazed Crunch",
+    "description": "Crispy fried chicken coated with a sticky honey glaze, balancing sweet and savory flavors in every mouthful.",
+    "category": "fried-chicken",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775669103_44.2%20pc%20Hot%20%26%20Crispy.jpg"
+  },
+  {
+    "id": "HmQoOh0oMKTGQgOhx13Q",
+    "name": "ice",
+    "description": "sample",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755686749027_2.Hot%20Chocolate%20Fudge%20(medium).jpg"
+  },
+  {
+    "id": "ICx2BoQXq6rKRsww33F6",
+    "name": "Oreo Crunch Shake",
+    "description": "Crushed Oreo cookies mixed into a thick cookies & cream milkshake, crowned with whipped cream and cookie crumbs.",
+    "category": "milk-shake",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755776051545_68.Kulfi.jpg"
+  },
+  {
+    "id": "KlzbcGvqIHdIR2CwUYVq",
+    "name": "Classic Cuban Breeze",
+    "description": "A timeless blend of fresh mint, lime, and sparkling soda with a hint of sweetness – the original mojito experience.",
+    "category": "mojito",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775755357_69%20mint%20mojito.jpg"
+  },
+  {
+    "id": "LyNwv4KdtuBXfvqjpeMg",
+    "name": "Choco Overload Shake",
+    "description": "A rich blend of chocolate ice cream, fudge syrup, and brownie chunks topped with whipped cream and chocolate drizzle.",
+    "category": "milk-shake",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775956483_61.Chocalate.jpg"
+  },
+  {
+    "id": "OAZQ32uyX3L2O2zzqfB9",
+    "name": "Sandwich",
+    "description": "sample",
+    "category": "sandwich",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755687538602_72%20mayo%20corn%20sandwich.jpg"
+  },
+  {
+    "id": "OSlQRg96h74kinbJ4DPZ",
+    "name": "Garlic Pepper Burst",
+    "description": "Fragrant fried chicken infused with roasted garlic and cracked black pepper seasoning for an aromatic punch.",
+    "category": "fried-chicken",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775702164_45.4%20pc%20Hot%20%26%20Crispy.jpg"
+  },
+  {
+    "id": "OheqfXcu31nYzB06x9Uq",
+    "name": "Mango Mint Mojito",
+    "description": "Tropical mango puree mixed with mint and lime, topped with soda for a sweet and refreshing twist.",
+    "category": "mojito",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775785057_70blue%20curaco%20mojitio.jpg"
+  },
+  {
+    "id": "SZkGB1eVK0mmgf4fzvWh",
+    "name": "Strawberry Spark Mojito",
+    "description": "Fresh strawberries muddled with lime and mint, creating a fruity and fizzy burst of flavor.",
+    "category": "mojito",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775815227_71%20green%20apple%20mojito.jpg"
+  },
+  {
+    "id": "Wlesyo67GbUXsALDZFQZ",
+    "name": "Peanut Butter Bliss",
+    "description": "Creamy peanut butter and chocolate ice cream shaken together, topped with whipped cream and crushed peanuts.",
+    "category": "milk-shake",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755776083490_66.Dry%20Fruit%20Milkshake.jpg"
+  },
+  {
+    "id": "jG9KHm1vGsWIbVoVGyoh",
+    "name": "Choco Lava Bliss",
+    "description": "A rich scoop of chocolate ice cream topped with molten brownie chunks, hot fudge drizzle, and a swirl of whipped cream, finished with a cherry on top.",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775205224_3.Choco-block.jpg"
+  },
+  {
+    "id": "nE7o4yJI0GIf5lsD4GIg",
+    "name": "Burger",
+    "description": "sample",
+    "category": "burger",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755687512305_52.jpg"
+  },
+  {
+    "id": "phKu9mHVqaZi5QuYKEId",
+    "name": "Mojito",
+    "description": "sample",
+    "category": "mojito",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755687470532_71%20green%20apple%20mojito.jpg"
+  },
+  {
+    "id": "tF8VbRfwJYtvHqpjA3HT",
+    "name": "Berry Blast Shake",
+    "description": "A fruity mix of strawberries, blueberries, and raspberries blended with creamy vanilla ice cream and finished with berry coulis.",
+    "category": "milk-shake",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775988072_56.Rose%20Milk.jpg"
+  },
+  {
+    "id": "vB0WY2LfghqgFzmyhhKa",
+    "name": "Classic Club Stack",
+    "description": "Triple-layered sandwich with grilled chicken, crispy bacon, lettuce, tomato, and mayo, served between toasted bread slices.",
+    "category": "sandwich",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755776299665_51%20veg%20sandwitch.jpg"
+  },
+  {
+    "id": "xQpGHl59PfeyowOnk98x",
+    "name": "Golden Crunch Classic",
+    "description": "Juicy chicken marinated in secret spices, coated in a golden crispy batter that delivers the perfect crunch in every bite.",
+    "category": "fried-chicken",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775564138_%2048%207pcs.%20lolipop.jpg"
+  },
+  {
+    "id": "zDQJCYcEHzZcTfma5J5s",
+    "name": "Caramel Crunch Delight",
+    "description": "Butterscotch ice cream drenched in golden caramel sauce, sprinkled with honeycomb bits and roasted almonds for that perfect crunch.",
+    "category": "ice-cream",
+    "imageSource": "https://firebasestorage.googleapis.com/v0/b/merry-berry-acfcc.firebasestorage.app/o/products%2F1755775298844_7.Red%20Velvet%20Choco%20Sundae.jpg"
+  }
+]

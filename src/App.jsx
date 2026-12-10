@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Outlet, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, useLocation, Navigate, matchPath } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
 import Franchise from './pages/Franchise';
@@ -38,19 +38,22 @@ const Layout = () => (
   </>
 );
 
-const App = () => {
-  const [loading, setLoading] = useState(true);
+const AppRoutes = () => {
+  const { pathname } = useLocation();
+  const isProductPage = Boolean(matchPath('/products', pathname));
+  const [loading, setLoading] = useState(!isProductPage);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
+    if (!loading) return;
     const timer = setTimeout(() => setLoading(false), 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [loading]);
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
-      {loading ? (
+      {loading && !isProductPage ? (
         <IceCreamFriedChickenLoader />
       ) : (
         <>
@@ -87,8 +90,14 @@ const App = () => {
           </Routes>
         </>
       )}
-    </BrowserRouter>
+    </>
   );
 };
+
+const App = () => (
+  <BrowserRouter>
+    <AppRoutes />
+  </BrowserRouter>
+);
 
 export default App;

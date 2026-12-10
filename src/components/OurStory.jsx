@@ -54,8 +54,8 @@ const AboutSection = () => {
         </svg>
 
         {/* Left Image */}
-        <div className="flex-1 flex justify-center relative z-10">
-          <img src={h22} alt="Ice Cream" className="max-w-sm lg:max-w-md" />
+        <div className="relative z-10 flex w-full min-w-0 flex-1 justify-center">
+          <img src={h22} alt="Ice Cream" className="h-auto w-full max-w-sm object-contain lg:max-w-md" />
         </div>
 
         {/* Right Content */}
@@ -100,7 +100,7 @@ const AboutSection = () => {
       </section>
 
       {/* Stats Section (Merged Inside) */}
-      <section className="w-full mb-10 bg-white">
+      <section className="mb-4 w-full bg-white sm:mb-6">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 justify-items-center">
             {[

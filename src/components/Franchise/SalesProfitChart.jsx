@@ -18,7 +18,6 @@ export default function SalesProfitChart() {
           borderColor: "#6366f1",
           backgroundColor: "rgba(99,102,241,0.08)",
           tension: 0.4,
-          fill: true,
           yAxisID: 'y',
           pointBackgroundColor: "#6366f1",
           pointBorderColor: "#ffffff",
@@ -69,7 +68,7 @@ export default function SalesProfitChart() {
         position: 'top',
         labels: {
           usePointStyle: true,
-          padding: 20,
+          padding: 10,
           font: {
             family: 'Inter, sans-serif'
           }
@@ -155,40 +154,10 @@ export default function SalesProfitChart() {
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-3xl border border-slate-200/80 shadow-sm p-8 hover:shadow-lg transition-all duration-300 h-full">
-      <div className="text-center mb-3">
-        <h3 className="text-2xl font-bold text-slate-800">Sales vs Profitability</h3>
-        <p className="text-slate-600 mt-1">Revenue growth impact on margins</p>
-      </div>
-
-      <div className="flex justify-center items-center gap-4 mt-4">
-        <div className="text-xs bg-blue-100 text-blue-800 px-3 py-2 rounded-xl border border-blue-200">
-          Sales
-        </div>
-        <div className="text-xs bg-emerald-100 text-emerald-800 px-3 py-2 rounded-xl border border-emerald-200">
-          Profit
-        </div>
-        <div className="text-xs bg-amber-100 text-amber-800 px-3 py-2 rounded-xl border border-amber-200">
-          Margin
-        </div>
-      </div>
-
-
-      <div className="relative h-72">
-        <Line data={lineData} options={options} />
-      </div>
-
-      <div className="mt-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200/60">
-        <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2">
-          <svg className="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-          </svg>
-          Growth Analysis
-        </h4>
-        <p className="text-sm text-slate-600 leading-relaxed">
-          Profit margins improve from 18% to 28% as sales scale, demonstrating operational leverage
-          and efficient fixed cost absorption across the growth trajectory.
-        </p>
+    <div className="min-w-0 rounded-2xl border border-[#eadcc7] bg-[#fff9ef] p-4 sm:p-5">
+      <h3 className="text-lg font-bold">Example sales and profit</h3>
+      <div className="relative mt-2 h-64 min-w-0 sm:h-72">
+        <Line data={lineData} options={options} role="img" aria-label="Example monthly sales, net profit and profit margin" />
       </div>
     </div>
   );
